@@ -1,4 +1,5 @@
 const { DateTime } = require("luxon");
+const { jvPlayerLine } = require("./lib/jvPlayerLine");
 
 module.exports = function(eleventyConfig) {
   // Copy static assets
@@ -147,6 +148,11 @@ module.exports = function(eleventyConfig) {
       .join("")
       .slice(0, 3)
       .toUpperCase();
+  });
+
+  // Recorded box score for one JV schedule row. Empty when that game file has no stats.
+  eleventyConfig.addFilter("jvPlayerLine", function(game, games) {
+    return jvPlayerLine(game, games);
   });
 
   eleventyConfig.addFilter("teamLine", function(team) {

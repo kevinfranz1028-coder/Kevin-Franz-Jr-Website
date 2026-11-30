@@ -1070,10 +1070,20 @@ a:focus-visible, button:focus-visible {
 .jv-games { border: 2px solid #000; background: #fff; }
 .jv-game {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr) 70px 90px;
+  grid-template-columns: 80px minmax(0, 1fr) 70px minmax(220px, 1.7fr);
   gap: 8px;
+  align-items: baseline;
   padding: 10px 12px;
   border-top: 1px solid #000;
+}
+.jv-result {
+  min-width: 0;
+  line-height: 1.35;
+}
+.jv-player {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 .jv-game-head {
   border-top: 0;
@@ -1097,8 +1107,8 @@ a:focus-visible, button:focus-visible {
   .bb-opp, .bb-where, .bb-note { grid-column: 1 / -1; }
   .jv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jv-game { grid-template-columns: 64px minmax(0, 1fr); }
-  .jv-game span:nth-child(3),
-  .jv-game span:nth-child(4) { grid-column: auto; }
+  .jv-game span:nth-child(3) { grid-column: auto; }
+  .jv-game .jv-result { grid-column: 1 / -1; }
 }
 
 /* Schedule and other fixed tracks: stack instead of scrolling sideways */

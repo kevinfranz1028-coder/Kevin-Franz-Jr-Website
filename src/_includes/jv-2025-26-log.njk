@@ -10,14 +10,15 @@
   </div>
   <div class="jv-games">
     <div class="jv-game jv-game-head">
-      <span>Date</span><span>Opponent</span><span>Loc</span><span>Result</span>
+      <span>Date</span><span>Opponent</span><span>Loc</span><span class="jv-result">Result</span>
     </div>
     {% for game in bvswJv202526.games %}
+    {% set line = game | jvPlayerLine(collections.games) %}
     <div class="jv-game">
       <span>{{ game.date }}</span>
       <span>{{ game.opp }}</span>
       <span>{{ game.loc }}</span>
-      <span>{{ game.result }}</span>
+      <span class="jv-result">{{ game.result }}{% if line %} <span class="jv-player">· {{ line }}</span>{% endif %}</span>
     </div>
     {% endfor %}
   </div>

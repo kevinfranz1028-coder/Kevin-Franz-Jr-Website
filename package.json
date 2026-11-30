@@ -5,6 +5,7 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "node scripts/fetch-smwest-varsity-schedule.js && eleventy",
+    "test": "node --test scripts/jv-player-line.test.js",
     "cms": "npx decap-server & node scripts/auto-deploy.js & eleventy --serve",
     "deploy": "git add src/ && git commit -m 'Content update via CMS' && git push origin main"
   },
