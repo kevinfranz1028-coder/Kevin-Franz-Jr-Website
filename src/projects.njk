@@ -46,6 +46,12 @@ active: projects
       <div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em; color:var(--b-green-bright); text-transform:uppercase; margin-bottom:12px;">&bull; WEATHER</div>
       <h3 style="font-family:'Archivo', sans-serif; font-weight:900; font-size:64px; line-height:0.9; letter-spacing:-0.03em; text-transform:uppercase; margin:0; color:var(--b-text);">Meteorology.</h3>
       <p style="font-size:15px; line-height:1.6; color:var(--b-mute); margin-top:32px; max-width:480px;">Interested in meteorology or media.</p>
+      {# PLACEHOLDER — not a claim. Replace with real weather or photography work when there is some to show. #}
+      <div style="margin-top:32px; max-width:480px; padding:24px; border:1px dashed var(--b-line);">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em; color:var(--b-mute); text-transform:uppercase;">/ PLACEHOLDER</div>
+        <div style="font-family:'Archivo', sans-serif; font-weight:900; font-size:24px; line-height:1; letter-spacing:-0.02em; text-transform:uppercase; margin-top:10px; color:var(--b-mute);">Story coming soon</div>
+        <p style="font-size:14px; line-height:1.6; color:var(--b-mute); margin:10px 0 0;">No storm log, photo count or project stats are claimed here. Real work drops in once there is some to show.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -57,7 +63,7 @@ active: projects
     <h2 class="b-section-title">Threads.</h2>
   </div>
 </div>
-<section style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--b-line); border-bottom:1px solid var(--b-line);">
+<section style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--b-line); border-bottom:1px solid var(--b-line);">
   {% for p in [
     {tag:'/ WEATHER', title:'Meteorology', body:'Interested in meteorology or media.'},
     {tag:'/ CAMPS', title:'Youth camps', body:'Volunteers at youth basketball camps through school.'}
@@ -68,4 +74,10 @@ active: projects
       <p style="font-size:14px; line-height:1.6; color:var(--b-mute); margin-top:16px; flex:1;">{{ p.body }}</p>
     </div>
   {% endfor %}
+  {# PLACEHOLDER — not a claim. Replace with a real interest when there is one to add. #}
+  <div style="background:var(--b-bg); padding:40px 32px; display:flex; flex-direction:column; min-height:280px; border:1px dashed var(--b-line);">
+    <div style="font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em; color:var(--b-mute); text-transform:uppercase;">/ PLACEHOLDER</div>
+    <h3 style="font-family:'Archivo', sans-serif; font-weight:900; font-size:28px; line-height:1; letter-spacing:-0.02em; text-transform:uppercase; margin:16px 0 0; color:var(--b-mute);">Story coming soon</h3>
+    <p style="font-size:14px; line-height:1.6; color:var(--b-mute); margin-top:16px; flex:1;">Holding this spot for another interest of Kevin's. Nothing is claimed here yet.</p>
+  </div>
 </section>
