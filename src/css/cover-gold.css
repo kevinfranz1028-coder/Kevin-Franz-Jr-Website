@@ -1121,3 +1121,31 @@ a:focus-visible, button:focus-visible {
     padding-right: 16px !important;
   }
 }
+
+/* HSAA showcase film, above the basketball hero. */
+.bb-film {
+  margin: 0;
+  background: #000;
+  border-bottom: 1px solid #000;
+}
+.bb-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+}
+.bb-film figcaption {
+  margin: 0;
+  padding: 12px 48px 16px;
+  background: var(--paper);
+  color: var(--gray);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+@media (max-width: 800px) {
+  .bb-film figcaption { padding: 10px 16px 14px; }
+}

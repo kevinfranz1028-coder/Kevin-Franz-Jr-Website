@@ -6,6 +6,41 @@ permalink: /basketball/
 active: basketball
 ---
 
+<figure class="bb-film">
+  <video
+    id="hsaa-showcase"
+    width="1280"
+    height="720"
+    autoplay
+    muted
+    playsinline
+    webkit-playsinline
+    loop
+    controls
+    preload="metadata"
+    poster="/images/film/hsaa-showcase-2026-10-04.jpg"
+  >
+    <source src="/images/film/hsaa-showcase-2026-10-04.mp4" type="video/mp4">
+  </video>
+  <figcaption>HSAA Showcase highlights, Kansas City, Oct 4, 2026 (video: Momentiv Media)</figcaption>
+</figure>
+<script>
+(function () {
+  var video = document.getElementById("hsaa-showcase");
+  if (!video || !window.matchMedia) return;
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function honor() {
+    if (!motion.matches) return;
+    video.removeAttribute("autoplay");
+    video.autoplay = false;
+    video.pause();
+  }
+  honor();
+  if (motion.addEventListener) motion.addEventListener("change", honor);
+  else if (motion.addListener) motion.addListener(honor);
+})();
+</script>
+
 <section class="cg-pagehead bb-hero">
   <img class="bb-hero-photo" src="{{ basketballSeason.heroPhoto }}" alt="{{ basketballSeason.heroPhotoAlt }}">
   <div class="bb-hero-shade"></div>
