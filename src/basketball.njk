@@ -22,6 +22,9 @@ active: basketball
   >
     <source src="/images/film/hsaa-showcase-2026-10-04.mp4" type="video/mp4">
   </video>
+  {% if player.hudlUrl %}
+  <a class="bb-hudl-btn" href="{{ player.hudlUrl }}" target="_blank" rel="noopener noreferrer">View Hudl Profile</a>
+  {% endif %}
   <figcaption>HSAA Showcase highlights, Kansas City, Oct 4, 2026 (video: Momentiv Media)</figcaption>
 </figure>
 <script>
@@ -69,6 +72,9 @@ active: basketball
 <section class="bb-soon" aria-label="Varsity stats coming soon">
   <strong>Coming soon.</strong>
   <p>No varsity stats are posted yet.</p>
+  {% if player.hudlUrl %}
+  <p class="bb-hudl-note"><a href="{{ player.hudlUrl }}" target="_blank" rel="noopener noreferrer">Full game film &amp; stats on Hudl</a></p>
+  {% endif %}
 </section>
 
 <div class="b-section-head">
@@ -140,6 +146,7 @@ active: basketball
       ['NCSA SPORTS', 'Complete recruiting profile', 'https://www.ncsasports.org/mens-basketball-recruiting/kansas/overland-park/blue-valley-southwest-high-school/kevin-franz3'],
       ['INSTAGRAM', '@kfranzjr2028', 'https://instagram.com/kfranzjr2028'],
       ['X', '@kfranzjr2028', 'https://x.com/kfranzjr2028'],
+      ['HUDL', 'Athlete profile', player.hudlUrl],
       ['FIELDLEVEL', 'Coach-to-coach recruiting network', 'https://www.fieldlevel.com/app/profile/kevin.franzjr/basketballmen?m=3'],
       ['RECRUITLOOK', 'Verified athlete profile', 'https://recruitlook.com/profile/20035511-74e5-481c-b21a-0e259f3a772e'],
       ['SCORABILITY', 'Recruiting profile', ''],
