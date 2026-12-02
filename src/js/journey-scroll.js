@@ -22,7 +22,8 @@
   }
 
   function go(dir) {
-    rail.scrollBy({ left: dir * step(), behavior: "smooth" });
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" });
   }
 
   prev.addEventListener("click", function () { go(-1); });
