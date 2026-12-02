@@ -11,7 +11,7 @@ teams:
   - id: bvsw-jv-summer-2026
     when: Summer 2026
     name: BVSW JV
-    cardImage: ""
+    cardImage: "/images/banner/large_Kevin_Jr_Blocked_Shot_Black_and_White_Game_0761755000.JPG"
     jersey: "30"
     record: "10-3"
     games: "13"
