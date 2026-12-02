@@ -23,14 +23,16 @@
               {% if card.image %}
               <img src="{{ card.image }}" alt="">
               {% else %}
-              <div class="bj-placeholder" aria-hidden="true">{{ card.mark }}</div>
+              <div class="bj-placeholder" aria-hidden="true">{% if not card.jersey %}{{ card.mark }}{% endif %}</div>
               {% endif %}
-              <p class="bj-year">{{ card.year }}</p>
             </div>
+            <div class="bj-shade" aria-hidden="true"></div>
+            <p class="bj-year">{{ card.year }}</p>
             <div class="bj-body">
+              {% if card.jersey %}<p class="bj-num">#{{ card.jersey }}</p>{% endif %}
               <p class="bj-tag">{{ card.kind }}</p>
-              <p class="bj-season">{{ card.when }}</p>
-              <p class="bj-team">{{ card.name }}{% if card.jersey %} #{{ card.jersey }}{% endif %}</p>
+              <p class="bj-team">{{ card.name }}</p>
+              {% if card.when %}<p class="bj-season">{{ card.when }}</p>{% endif %}
               {% if card.record %}<p class="bj-record">{{ card.record }}</p>{% endif %}
               {% if card.honor %}<p class="bj-honor">{{ card.honor }}</p>{% endif %}
               {% if card.ppg or card.rpg or card.apg %}
