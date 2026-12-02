@@ -11,7 +11,7 @@ teams:
   - id: bvsw-jv-summer-2026
     when: Summer 2026
     name: BVSW JV
-    cardImage: ""
+    cardImage: "/images/cards/bvsw-jv-summer-2026-30.jpg"
     jersey: "30"
     record: "10-3"
     games: "13"
