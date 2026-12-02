@@ -163,6 +163,20 @@
         "state": "Kansas"
       },
       {
+        "name": "Hudl",
+        "url": "https://www.hudl.com/profile/31344974/Kevin-Franz-Jr",
+        "description": "Athlete profile",
+        "cardImage": "",
+        "logo": "",
+        "ranking": "",
+        "scoutingReport": "",
+        "position": "",
+        "heightWeight": "",
+        "classYear": "2028",
+        "school": "Shawnee Mission West",
+        "state": "Kansas"
+      },
+      {
         "name": "RecruitLook",
         "url": "https://recruitlook.com/profile/20035511-74e5-481c-b21a-0e259f3a772e",
         "description": "Verified athlete profile",
@@ -191,6 +205,11 @@
         "platform": "X",
         "handle": "@kfranzjr2028",
         "url": "https://x.com/kfranzjr2028"
+      },
+      {
+        "platform": "Hudl",
+        "handle": "Kevin Franz Jr.",
+        "url": "https://www.hudl.com/profile/31344974/Kevin-Franz-Jr"
       }
     ]
   }

@@ -1134,9 +1134,39 @@ a:focus-visible, button:focus-visible {
 
 /* HSAA showcase film, above the basketball hero. */
 .bb-film {
+  position: relative;
   margin: 0;
   background: #000;
   border-bottom: 1px solid #000;
+}
+.bb-hudl-btn {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--gold);
+  color: var(--black);
+  text-decoration: none;
+  font-family: "Barlow", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+}
+.bb-hudl-btn:hover { background: var(--black); color: var(--gold); }
+.bb-hudl-note { margin: 14px 0 0; font-size: 15px; }
+.bb-hudl-note a {
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold);
 }
 .bb-film video {
   display: block;
@@ -1158,4 +1188,12 @@ a:focus-visible, button:focus-visible {
 }
 @media (max-width: 800px) {
   .bb-film figcaption { padding: 10px 16px 14px; }
+  .bb-hudl-btn {
+    top: 10px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 10px 12px;
+  }
 }
