@@ -1085,6 +1085,10 @@ a:focus-visible, button:focus-visible {
   font-size: 13px;
   letter-spacing: 0.02em;
 }
+.jv-game a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .jv-game-head {
   border-top: 0;
   font-family: "IBM Plex Mono", ui-monospace, monospace;

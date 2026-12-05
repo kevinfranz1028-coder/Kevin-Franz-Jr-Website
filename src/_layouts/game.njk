@@ -1,0 +1,38 @@
+---
+layout: base.njk
+---
+
+<section class="section-page-header">
+    <div class="container">
+        <div class="page-header-centered">
+            {% if season or team %}
+            <span class="label-eyebrow">{{ season }}{% if season and team %} · {% endif %}{{ team }}</span>
+            {% endif %}
+            <h1>{{ opponent }}</h1>
+            {% if result %}
+            <p class="supporting-text">{{ result }}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section-content">
+    <div class="container">
+        {% if metaLine %}
+        <p class="timeline-team-meta">{{ metaLine }}</p>
+        {% endif %}
+        {% if playerLine %}
+        <p class="jv-line">{{ playerLine }}</p>
+        {% endif %}
+        {% if content %}
+        <div class="post-content">
+            {{ content | safe }}
+        </div>
+        {% endif %}
+        {% if team == "JV" and season == "2025-2026" %}
+        <p>
+            <a href="/timeline/2025-2026-bvsw-jv/" class="back-link">← Back to 2025-26 BVSW JV</a>
+        </p>
+        {% endif %}
+    </div>
+</section>
