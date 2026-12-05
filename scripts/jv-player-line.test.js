@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
-const { formatStatLine, jvPlayerLine } = require("../lib/jvPlayerLine");
+const { formatStatLine, jvPlayerLine, jvGameUrl } = require("../lib/jvPlayerLine");
 
 const root = path.join(__dirname, "..");
 
@@ -31,7 +31,11 @@ function loadLogs() {
   return fs.readdirSync(path.join(root, "src/games"))
     .filter(function(name) { return name.endsWith(".md"); })
     .map(function(name) {
-      return { data: readFrontMatter(path.join(root, "src/games", name)) };
+      const slug = name.replace(/\.md$/, "");
+      return {
+        data: readFrontMatter(path.join(root, "src/games", name)),
+        url: "/games/" + slug + "/"
+      };
     });
 }
 
@@ -89,6 +93,51 @@ test("joins each 2025-26 JV result to the recorded game file only", function() {
     assert.equal(game.line.includes("STL"), false);
     assert.equal(game.line.includes("BLK"), false);
   });
+});
+
+test("links each 2025-26 JV row to its game page, including games with no stats", function() {
+  const schedule = JSON.parse(fs.readFileSync(path.join(root, "src/_data/bvswJv202526.json"), "utf8"));
+  const logs = loadLogs();
+  const rows = schedule.games.map(function(game) {
+    return {
+      date: game.date,
+      opp: game.opp,
+      loc: game.loc,
+      line: jvPlayerLine(game, logs),
+      url: jvGameUrl(game, logs)
+    };
+  });
+
+  assert.equal(rows.length, 21);
+  const urls = rows.map(function(game) { return game.url; });
+  assert.equal(new Set(urls).size, 21);
+  urls.forEach(function(url) {
+    assert.match(url, /^\/games\/[a-z0-9-]+\/$/);
+    assert.equal(url.includes("2026-02-21"), false);
+  });
+
+  const dec9 = rows.find(function(game) { return game.date === "Dec 9"; });
+  assert.equal(dec9.opp, "Wyandotte");
+  assert.equal(dec9.loc, "Away");
+  assert.equal(dec9.url, "/games/2025-12-09-wyandotte/");
+  assert.equal(dec9.line, "5 PTS, 5 REB, 2 AST");
+
+  const feb13 = rows.find(function(game) { return game.date === "Feb 13"; });
+  const feb14 = rows.find(function(game) { return game.date === "Feb 14"; });
+  assert.equal(feb14.opp, "Blue Valley");
+  assert.equal(feb14.loc, "Home");
+  assert.equal(feb13.url, "/games/2026-02-13-blue-valley/");
+  assert.equal(feb14.url, "/games/2026-02-14-blue-valley/");
+
+  const feb26 = rows.find(function(game) { return game.date === "Feb 26"; });
+  const feb27 = rows.find(function(game) { return game.date === "Feb 27"; });
+  assert.equal(feb26.line, "");
+  assert.equal(feb27.line, "");
+  assert.equal(feb26.url, "/games/2026-02-26-bishop-miege/");
+  assert.equal(feb27.url, "/games/2026-02-27-blue-valley-west/");
+
+  assert.equal(jvGameUrl({ date: "Feb 11", opp: "Metro Academy", result: "L 85-35" }, logs), "");
+  assert.equal(jvGameUrl({ date: "Feb 21", opp: "EKL", result: "W 1-0" }, logs), "");
 });
 
 test("does not attach a line when the result or opponent does not match", function() {

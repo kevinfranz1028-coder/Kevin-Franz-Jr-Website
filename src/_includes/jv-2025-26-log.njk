@@ -14,9 +14,10 @@
     </div>
     {% for game in bvswJv202526.games %}
     {% set line = game | jvPlayerLine(collections.games) %}
+    {% set gameUrl = game | jvGameUrl(collections.games) %}
     <div class="jv-game">
       <span>{{ game.date }}</span>
-      <span>{{ game.opp }}</span>
+      <span>{% if gameUrl %}<a href="{{ gameUrl }}">{{ game.opp }}</a>{% else %}{{ game.opp }}{% endif %}</span>
       <span>{{ game.loc }}</span>
       <span class="jv-result">{{ game.result }}{% if line %} <span class="jv-player">· {{ line }}</span>{% endif %}</span>
     </div>
