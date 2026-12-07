@@ -63,6 +63,11 @@ active: basketball
   </div>
 </section>
 
+{# Hidden until real varsity stats are posted. There is no varsity stats
+   data source yet, so varsityStatsPosted stays false. Set it to true to
+   show this heading and box again. #}
+{% set varsityStatsPosted = false %}
+{% if varsityStatsPosted %}
 <div class="b-section-head">
   <div class="b-section-head-left">
     <span class="b-section-tag">/01 NUMBERS</span>
@@ -76,6 +81,7 @@ active: basketball
   <p class="bb-hudl-note"><a href="{{ player.hudlUrl }}" target="_blank" rel="noopener noreferrer">Full game film &amp; stats on Hudl</a></p>
   {% endif %}
 </section>
+{% endif %}
 
 <div class="b-section-head">
   <div class="b-section-head-left">
