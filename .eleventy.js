@@ -1,5 +1,6 @@
 const { DateTime } = require("luxon");
 const { jvPlayerLine, jvGameUrl } = require("./lib/jvPlayerLine");
+const { seasonFixtures } = require("./lib/seasonFixtures");
 
 module.exports = function(eleventyConfig) {
   // Copy static assets
@@ -158,6 +159,12 @@ module.exports = function(eleventyConfig) {
   // Page for the same date, opponent, and result. Empty when no single page matches.
   eleventyConfig.addFilter("jvGameUrl", function(game, games) {
     return jvGameUrl(game, games);
+  });
+
+  // One row per game for a season: the published schedule joined to the
+  // recorded game log, so a played game is never listed twice.
+  eleventyConfig.addFilter("seasonFixtures", function(schedule, log) {
+    return seasonFixtures(schedule, log);
   });
 
   eleventyConfig.addFilter("teamLine", function(team) {

@@ -1034,7 +1034,7 @@ a:focus-visible, button:focus-visible {
   text-transform: uppercase;
 }
 
-.jv-log { padding: 8px 0 12px; }
+.jv-log { padding: 8px 16px 12px; }
 .jv-line {
   margin: 0 0 16px;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -1098,50 +1098,176 @@ a:focus-visible, button:focus-visible {
   color: #4C4C4C;
 }
 
-.gameday { padding: 8px 16px 28px; }
-.gameday-heading {
-  margin: 8px 0 12px;
+/* ---------- Current season: stats, schedule and results in one block ---------- */
+.bb-season { background: var(--paper); padding: 18px 16px 24px; }
+.bb-season > .bb-source { padding: 16px 0 0; }
+.bb-season > .bb-soon { margin-top: 16px; }
+
+.sf-list { border: 2px solid #000; background: #fff; }
+.sf-row { border-top: 1px solid #000; }
+.sf-list > .sf-row:first-child { border-top: 0; }
+
+.sf-head,
+.sf-ahead,
+.sf-played > summary {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1.1fr) 76px minmax(0, 1.7fr) 28px;
+  gap: 2px 14px;
+  align-items: center;
+  padding: 13px 14px;
+}
+
+.sf-head { background: var(--paper); }
+.sf-head span {
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #4C4C4C;
 }
-.gameday-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
-  justify-items: start;
+
+.sf-date,
+.sf-site {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
 }
-.gameday-card {
+.sf-opp {
+  min-width: 0;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.sf-out { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sf-out-text { min-width: 0; }
+.sf-result {
+  display: block;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+}
+.sf-line,
+.sf-time,
+.sf-venue,
+.sf-note {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: #4C4C4C;
+}
+.sf-line { margin-top: 4px; }
+.sf-time { font-size: 13px; color: #000; }
+.sf-ahead .sf-venue { margin-top: 4px; }
+.sf-ahead .sf-note { grid-column: 1 / -1; margin: 6px 0 0; }
+
+.sf-thumb {
+  /* After the text, so the result reads from the same left edge whether or
+     not that game has a gameday card. */
+  order: 2;
+  flex: 0 0 auto;
+  display: block;
+  margin-left: auto;
+  border: 1px solid #000;
+  background: var(--paper);
+}
+.sf-thumb img { display: block; width: 48px; height: 60px; object-fit: cover; }
+
+.sf-played > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.sf-played > summary::-webkit-details-marker { display: none; }
+.sf-played > summary::marker { content: ""; }
+.sf-played > summary:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.sf-played[open] > summary { background: var(--gold); }
+.sf-played[open] > summary .sf-line { color: #2B2B2B; }
+.sf-more {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #000;
+  background: #fff;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1;
+}
+.sf-more::after { content: "+"; }
+.sf-played[open] > summary .sf-more::after { content: "\2212"; }
+
+.sf-detail {
+  padding: 2px 14px 18px;
+  border-top: 1px solid #000;
+  background: var(--paper);
+}
+.sf-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+.sf-box div { background: #fff; border: 2px solid #000; padding: 9px 10px; }
+.sf-box span {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.sf-box strong {
+  display: block;
+  margin-top: 4px;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 0.9;
+}
+.sf-detail .sf-venue,
+.sf-detail .sf-note { margin: 0 0 6px; }
+
+.sf-card {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 360px;
+  max-width: 340px;
+  margin-top: 10px;
   border: 2px solid #000;
   background: #fff;
   color: #000;
   text-decoration: none;
 }
-.gameday-card img {
+.sf-card img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
-.gameday-caption {
+.sf-card-cap {
   display: block;
-  padding: 10px 12px;
+  padding: 9px 11px;
   border-top: 1px solid #000;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   letter-spacing: 0.03em;
   line-height: 1.35;
 }
+.sf-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* The journey band left on the home page, pointing at the rail on /basketball/ */
+.cg-journey-link { background: var(--paper); }
+.cg-band .b-section-cta { color: var(--gold) !important; }
+
 @media (min-width: 800px) {
-  .gameday { padding: 12px 40px 40px; }
+  .bb-season { padding: 22px 40px 34px; }
+  .jv-log { padding: 12px 40px 24px; }
 }
 
 @media (max-width: 800px) {
@@ -1159,6 +1285,37 @@ a:focus-visible, button:focus-visible {
   .jv-game { grid-template-columns: 64px minmax(0, 1fr); }
   .jv-game span:nth-child(3) { grid-column: auto; }
   .jv-game .jv-result { grid-column: 1 / -1; }
+  .jv-log { padding: 8px 16px 12px; }
+
+  .bb-season { padding: 14px 12px 20px; }
+  .sf-head { display: none; }
+  .sf-ahead,
+  .sf-played > summary {
+    grid-template-columns: minmax(0, 1fr) 26px;
+    gap: 4px 10px;
+    align-items: start;
+    padding: 12px;
+  }
+  .sf-ahead { grid-template-columns: minmax(0, 1fr); }
+  .sf-ahead > .sf-date,
+  .sf-ahead > .sf-opp,
+  .sf-ahead > .sf-site,
+  .sf-ahead > .sf-out,
+  .sf-played > summary > .sf-date,
+  .sf-played > summary > .sf-opp,
+  .sf-played > summary > .sf-site,
+  .sf-played > summary > .sf-out { grid-column: 1; }
+  .sf-played > summary > .sf-more { grid-column: 2; grid-row: 1; }
+  .sf-opp { font-size: 24px; }
+  .sf-detail { padding: 2px 12px 16px; }
+  .sf-box {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: 6px;
+    margin: 12px 0 10px;
+  }
+  .sf-box div { padding: 8px; }
+  .sf-box strong { font-size: 22px; }
+  .sf-card { max-width: 100%; }
 }
 
 /* Schedule and other fixed tracks: stack instead of scrolling sideways */

@@ -1,0 +1,15 @@
+{#
+  Season line plus stat tiles for one season.
+  Reads `seasonLog` from the including page, so the basketball page and the
+  matching timeline year render the same numbers from the same data file.
+#}
+{% set tiles = seasonLog if seasonLog is defined else bvswJv202526 %}
+<p class="jv-line">{{ tiles.line }}</p>
+<div class="jv-stats">
+  {% for stat in tiles.stats %}
+  <div>
+    <span>{{ stat.label }}</span>
+    <strong>{{ stat.value }}</strong>
+  </div>
+  {% endfor %}
+</div>

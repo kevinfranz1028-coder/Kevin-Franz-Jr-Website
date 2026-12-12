@@ -106,7 +106,12 @@ layout: base.njk
 </section>
 {% endif %}
 
+{# Season stats and games, read straight from the data file the Basketball
+   page uses, so a year's page and /basketball/ never drift apart. #}
 {% if jvLog %}
+{% include "jv-2025-26-log.njk" %}
+{% elif varsityLog %}
+{% set seasonLog = smWestVarsity202627 %}
 {% include "jv-2025-26-log.njk" %}
 {% endif %}
 
