@@ -1,43 +1,43 @@
 {
   "season": "2026-27",
   "team": "SM West Varsity",
-  "line": "SM West Varsity · 3 GP · team record 2–1 · 26 PTS · 8.7 PPG · 14 REB · 4.7 RPG · 6 AST · 2.0 APG",
+  "line": "SM West Varsity · 4 GP · team record 2–2 · 39 PTS · 9.8 PPG · 19 REB · 4.8 RPG · 8 AST · 2.0 APG",
   "stats": [
     {
       "label": "GP",
-      "value": "3"
+      "value": "4"
     },
     {
       "label": "RECORD",
-      "value": "2-1"
+      "value": "2-2"
     },
     {
       "label": "PTS",
-      "value": "26"
+      "value": "39"
     },
     {
       "label": "PPG",
-      "value": "8.7"
+      "value": "9.8"
     },
     {
       "label": "REB",
-      "value": "14"
+      "value": "19"
     },
     {
       "label": "OREB",
-      "value": "6"
+      "value": "10"
     },
     {
       "label": "DREB",
-      "value": "8"
+      "value": "9"
     },
     {
       "label": "RPG",
-      "value": "4.7"
+      "value": "4.8"
     },
     {
       "label": "AST",
-      "value": "6"
+      "value": "8"
     },
     {
       "label": "APG",
@@ -45,27 +45,27 @@
     },
     {
       "label": "TO",
-      "value": "5"
+      "value": "—"
     },
     {
       "label": "AST/TO",
-      "value": "1.20"
+      "value": "—"
     },
     {
       "label": "STL",
-      "value": "1"
+      "value": "—"
     },
     {
       "label": "BLK",
-      "value": "0"
+      "value": "—"
     },
     {
       "label": "FG",
-      "value": "10/22"
+      "value": "14/27"
     },
     {
       "label": "FG%",
-      "value": "45.5"
+      "value": "51.9"
     },
     {
       "label": "3PT",
@@ -77,19 +77,19 @@
     },
     {
       "label": "FT",
-      "value": "5/8"
+      "value": "10/14"
     },
     {
       "label": "FT%",
-      "value": "62.5"
+      "value": "71.4"
     },
     {
       "label": "MIN",
-      "value": "66"
+      "value": "—"
     },
     {
       "label": "+/-",
-      "value": "+34"
+      "value": "—"
     }
   ],
   "games": [
@@ -99,19 +99,58 @@
       "loc": "Home",
       "result": "L 45-47",
       "stats": [
-        { "label": "PTS", "value": "5" },
-        { "label": "REB", "value": "1" },
-        { "label": "OREB", "value": "0" },
-        { "label": "DREB", "value": "1" },
-        { "label": "AST", "value": "1" },
-        { "label": "STL", "value": "—" },
-        { "label": "BLK", "value": "—" },
-        { "label": "TO", "value": "—" },
-        { "label": "FG", "value": "2/10" },
-        { "label": "3PT", "value": "0/3" },
-        { "label": "FT", "value": "1/2" },
-        { "label": "MIN", "value": "—" },
-        { "label": "+/-", "value": "—" }
+        {
+          "label": "PTS",
+          "value": "5"
+        },
+        {
+          "label": "REB",
+          "value": "1"
+        },
+        {
+          "label": "OREB",
+          "value": "0"
+        },
+        {
+          "label": "DREB",
+          "value": "1"
+        },
+        {
+          "label": "AST",
+          "value": "1"
+        },
+        {
+          "label": "STL",
+          "value": "—"
+        },
+        {
+          "label": "BLK",
+          "value": "—"
+        },
+        {
+          "label": "TO",
+          "value": "—"
+        },
+        {
+          "label": "FG",
+          "value": "2/10"
+        },
+        {
+          "label": "3PT",
+          "value": "0/3"
+        },
+        {
+          "label": "FT",
+          "value": "1/2"
+        },
+        {
+          "label": "MIN",
+          "value": "—"
+        },
+        {
+          "label": "+/-",
+          "value": "—"
+        }
       ]
     },
     {
@@ -120,20 +159,68 @@
       "loc": "Away",
       "result": "W 59-52",
       "stats": [
-        { "label": "PTS", "value": "8" },
-        { "label": "REB", "value": "9" },
-        { "label": "OREB", "value": "5" },
-        { "label": "DREB", "value": "4" },
-        { "label": "AST", "value": "3" },
-        { "label": "STL", "value": "—" },
-        { "label": "BLK", "value": "—" },
-        { "label": "TO", "value": "—" },
-        { "label": "FG", "value": "2/3" },
-        { "label": "3PT", "value": "0/0" },
-        { "label": "FT", "value": "4/6" },
-        { "label": "MIN", "value": "—" },
-        { "label": "+/-", "value": "—" }
-      ]
+        {
+          "label": "PTS",
+          "value": "8"
+        },
+        {
+          "label": "REB",
+          "value": "11"
+        },
+        {
+          "label": "OREB",
+          "value": "7"
+        },
+        {
+          "label": "DREB",
+          "value": "4"
+        },
+        {
+          "label": "AST",
+          "value": "5"
+        },
+        {
+          "label": "STL",
+          "value": "—"
+        },
+        {
+          "label": "BLK",
+          "value": "—"
+        },
+        {
+          "label": "TO",
+          "value": "—"
+        },
+        {
+          "label": "FG",
+          "value": "2/3"
+        },
+        {
+          "label": "3PT",
+          "value": "0/0"
+        },
+        {
+          "label": "FT",
+          "value": "4/6"
+        },
+        {
+          "label": "MIN",
+          "value": "—"
+        },
+        {
+          "label": "+/-",
+          "value": "—"
+        }
+      ],
+      "image": {
+        "src": "/images/varsity/gameday/2026-12-04-wichita-north-720.jpg",
+        "full": "/images/varsity/gameday/2026-12-04-wichita-north-1080.jpg",
+        "width": 720,
+        "height": 900,
+        "fullWidth": 1080,
+        "fullHeight": 1350,
+        "alt": "Kevin Franz Jr. game graphic: Dec 4 at Wichita North, W 59-52. 8 PTS, 11 REB (7 offensive), 5 AST."
+      }
     },
     {
       "date": "Dec 10",
@@ -141,20 +228,137 @@
       "loc": "Away",
       "result": "W 74-46",
       "stats": [
-        { "label": "PTS", "value": "13" },
-        { "label": "REB", "value": "4" },
-        { "label": "OREB", "value": "1" },
-        { "label": "DREB", "value": "3" },
-        { "label": "AST", "value": "2" },
-        { "label": "STL", "value": "1" },
-        { "label": "BLK", "value": "0" },
-        { "label": "TO", "value": "1" },
-        { "label": "FG", "value": "6/9" },
-        { "label": "3PT", "value": "1/1" },
-        { "label": "FT", "value": "0/0" },
-        { "label": "MIN", "value": "23" },
-        { "label": "+/-", "value": "+25" }
-      ]
+        {
+          "label": "PTS",
+          "value": "13"
+        },
+        {
+          "label": "REB",
+          "value": "5"
+        },
+        {
+          "label": "OREB",
+          "value": "1"
+        },
+        {
+          "label": "DREB",
+          "value": "4"
+        },
+        {
+          "label": "AST",
+          "value": "2"
+        },
+        {
+          "label": "STL",
+          "value": "1"
+        },
+        {
+          "label": "BLK",
+          "value": "0"
+        },
+        {
+          "label": "TO",
+          "value": "1"
+        },
+        {
+          "label": "FG",
+          "value": "6/9"
+        },
+        {
+          "label": "3PT",
+          "value": "1/1"
+        },
+        {
+          "label": "FT",
+          "value": "0/0"
+        },
+        {
+          "label": "MIN",
+          "value": "23"
+        },
+        {
+          "label": "+/-",
+          "value": "+25"
+        }
+      ],
+      "image": {
+        "src": "/images/varsity/gameday/2026-12-10-maranatha-christian-720.jpg",
+        "full": "/images/varsity/gameday/2026-12-10-maranatha-christian-1080.jpg",
+        "width": 720,
+        "height": 900,
+        "fullWidth": 1080,
+        "fullHeight": 1350,
+        "alt": "Kevin Franz Jr. game graphic: Dec 10 at Maranatha Christian, W 74-46. 13 PTS, 6-9 FG, 5 REB, 2 AST, 1 STL."
+      }
+    },
+    {
+      "date": "Dec 11",
+      "opp": "Topeka West",
+      "loc": "Away",
+      "result": "L 35-69",
+      "stats": [
+        {
+          "label": "PTS",
+          "value": "13"
+        },
+        {
+          "label": "REB",
+          "value": "2"
+        },
+        {
+          "label": "OREB",
+          "value": "2"
+        },
+        {
+          "label": "DREB",
+          "value": "0"
+        },
+        {
+          "label": "AST",
+          "value": "0"
+        },
+        {
+          "label": "STL",
+          "value": "1"
+        },
+        {
+          "label": "BLK",
+          "value": "0"
+        },
+        {
+          "label": "TO",
+          "value": "3"
+        },
+        {
+          "label": "FG",
+          "value": "4/5"
+        },
+        {
+          "label": "3PT",
+          "value": "0/0"
+        },
+        {
+          "label": "FT",
+          "value": "5/6"
+        },
+        {
+          "label": "MIN",
+          "value": "—"
+        },
+        {
+          "label": "+/-",
+          "value": "-29"
+        }
+      ],
+      "image": {
+        "src": "/images/varsity/gameday/2026-12-11-topeka-west-720.jpg",
+        "full": "/images/varsity/gameday/2026-12-11-topeka-west-1080.jpg",
+        "width": 720,
+        "height": 900,
+        "fullWidth": 1080,
+        "fullHeight": 1350,
+        "alt": "Kevin Franz Jr. game graphic: Dec 11 at Topeka West, L 35-69. 13 PTS, 4-5 FG, 5-6 FT, 2 REB, 1 STL."
+      }
     }
   ]
 }
