@@ -63,10 +63,9 @@ active: basketball
   </div>
 </section>
 
-{# Hidden until real varsity stats are posted. There is no varsity stats
-   data source yet, so varsityStatsPosted stays false. Set it to true to
-   show this heading and box again. #}
-{% set varsityStatsPosted = false %}
+{# varsityStatsPosted gates the varsity numbers block. Stats live in
+   src/_data/smWestVarsity202627.json and use the JV log markup. #}
+{% set varsityStatsPosted = true %}
 {% if varsityStatsPosted %}
 <div class="b-section-head">
   <div class="b-section-head-left">
@@ -74,10 +73,8 @@ active: basketball
     <h2 class="b-section-title">Varsity stats.</h2>
   </div>
 </div>
-<section class="bb-soon" aria-label="Varsity stats coming soon">
-  <strong>Coming soon.</strong>
-  <p>No varsity stats are posted yet.</p>
-</section>
+{% set seasonLog = smWestVarsity202627 %}
+{% include "jv-2025-26-log.njk" %}
 {% endif %}
 
 <div class="b-section-head">

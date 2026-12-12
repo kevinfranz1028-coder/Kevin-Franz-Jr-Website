@@ -1,0 +1,160 @@
+{
+  "season": "2026-27",
+  "team": "SM West Varsity",
+  "line": "SM West Varsity · 3 GP · team record 2–1 · 26 PTS · 8.7 PPG · 14 REB · 4.7 RPG · 6 AST · 2.0 APG",
+  "stats": [
+    {
+      "label": "GP",
+      "value": "3"
+    },
+    {
+      "label": "RECORD",
+      "value": "2-1"
+    },
+    {
+      "label": "PTS",
+      "value": "26"
+    },
+    {
+      "label": "PPG",
+      "value": "8.7"
+    },
+    {
+      "label": "REB",
+      "value": "14"
+    },
+    {
+      "label": "OREB",
+      "value": "6"
+    },
+    {
+      "label": "DREB",
+      "value": "8"
+    },
+    {
+      "label": "RPG",
+      "value": "4.7"
+    },
+    {
+      "label": "AST",
+      "value": "6"
+    },
+    {
+      "label": "APG",
+      "value": "2.0"
+    },
+    {
+      "label": "TO",
+      "value": "5"
+    },
+    {
+      "label": "AST/TO",
+      "value": "1.20"
+    },
+    {
+      "label": "STL",
+      "value": "1"
+    },
+    {
+      "label": "BLK",
+      "value": "0"
+    },
+    {
+      "label": "FG",
+      "value": "10/22"
+    },
+    {
+      "label": "FG%",
+      "value": "45.5"
+    },
+    {
+      "label": "3PT",
+      "value": "1/4"
+    },
+    {
+      "label": "3PT%",
+      "value": "25.0"
+    },
+    {
+      "label": "FT",
+      "value": "5/8"
+    },
+    {
+      "label": "FT%",
+      "value": "62.5"
+    },
+    {
+      "label": "MIN",
+      "value": "66"
+    },
+    {
+      "label": "+/-",
+      "value": "+34"
+    }
+  ],
+  "games": [
+    {
+      "date": "Dec 1",
+      "opp": "Kansas City East Christian",
+      "loc": "Home",
+      "result": "L 45-47",
+      "stats": [
+        { "label": "PTS", "value": "5" },
+        { "label": "REB", "value": "1" },
+        { "label": "OREB", "value": "0" },
+        { "label": "DREB", "value": "1" },
+        { "label": "AST", "value": "1" },
+        { "label": "STL", "value": "—" },
+        { "label": "BLK", "value": "—" },
+        { "label": "TO", "value": "—" },
+        { "label": "FG", "value": "2/10" },
+        { "label": "3PT", "value": "0/3" },
+        { "label": "FT", "value": "1/2" },
+        { "label": "MIN", "value": "—" },
+        { "label": "+/-", "value": "—" }
+      ]
+    },
+    {
+      "date": "Dec 4",
+      "opp": "Wichita North",
+      "loc": "Away",
+      "result": "W 59-52",
+      "stats": [
+        { "label": "PTS", "value": "8" },
+        { "label": "REB", "value": "9" },
+        { "label": "OREB", "value": "5" },
+        { "label": "DREB", "value": "4" },
+        { "label": "AST", "value": "3" },
+        { "label": "STL", "value": "—" },
+        { "label": "BLK", "value": "—" },
+        { "label": "TO", "value": "—" },
+        { "label": "FG", "value": "2/3" },
+        { "label": "3PT", "value": "0/0" },
+        { "label": "FT", "value": "4/6" },
+        { "label": "MIN", "value": "—" },
+        { "label": "+/-", "value": "—" }
+      ]
+    },
+    {
+      "date": "Dec 10",
+      "opp": "Maranatha Christian",
+      "loc": "Away",
+      "result": "W 74-46",
+      "stats": [
+        { "label": "PTS", "value": "13" },
+        { "label": "REB", "value": "4" },
+        { "label": "OREB", "value": "1" },
+        { "label": "DREB", "value": "3" },
+        { "label": "AST", "value": "2" },
+        { "label": "STL", "value": "1" },
+        { "label": "BLK", "value": "0" },
+        { "label": "TO", "value": "1" },
+        { "label": "FG", "value": "6/9" },
+        { "label": "3PT", "value": "1/1" },
+        { "label": "FT", "value": "0/0" },
+        { "label": "MIN", "value": "23" },
+        { "label": "+/-", "value": "+25" }
+      ]
+    }
+  ]
+}

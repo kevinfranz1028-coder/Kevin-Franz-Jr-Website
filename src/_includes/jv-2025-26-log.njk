@@ -1,7 +1,8 @@
-<section class="jv-log" aria-label="2025-26 BVSW JV stats and games">
-  <p class="jv-line">{{ bvswJv202526.line }}</p>
+{% set log = seasonLog if seasonLog is defined else bvswJv202526 %}
+<section class="jv-log" aria-label="{{ log.season }} {{ log.team }} stats and games">
+  <p class="jv-line">{{ log.line }}</p>
   <div class="jv-stats">
-    {% for stat in bvswJv202526.stats %}
+    {% for stat in log.stats %}
     <div>
       <span>{{ stat.label }}</span>
       <strong>{{ stat.value }}</strong>
@@ -12,14 +13,14 @@
     <div class="jv-game jv-game-head">
       <span>Date</span><span>Opponent</span><span>Loc</span><span class="jv-result">Result</span>
     </div>
-    {% for game in bvswJv202526.games %}
+    {% for game in log.games %}
     {% set line = game | jvPlayerLine(collections.games) %}
     {% set gameUrl = game | jvGameUrl(collections.games) %}
     <div class="jv-game">
       <span>{{ game.date }}</span>
       <span>{% if gameUrl %}<a href="{{ gameUrl }}">{{ game.opp }}</a>{% else %}{{ game.opp }}{% endif %}</span>
       <span>{{ game.loc }}</span>
-      <span class="jv-result">{{ game.result }}{% if line %} <span class="jv-player">· {{ line }}</span>{% endif %}</span>
+      <span class="jv-result">{{ game.result }}{% if game.stats and game.stats.length %} <span class="jv-player">· {% for stat in game.stats %}{{ stat.value }} {{ stat.label }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% elif line %} <span class="jv-player">· {{ line }}</span>{% endif %}</span>
     </div>
     {% endfor %}
   </div>
