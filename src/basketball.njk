@@ -63,50 +63,28 @@ active: basketball
   </div>
 </section>
 
-{# varsityStatsPosted gates the varsity numbers block. Stats live in
-   src/_data/smWestVarsity202627.json and use the JV log markup. #}
-{% set varsityStatsPosted = true %}
-{% if varsityStatsPosted %}
-<div class="b-section-head">
-  <div class="b-section-head-left">
-    <span class="b-section-tag">/01 NUMBERS</span>
-    <h2 class="b-section-title">Varsity stats.</h2>
-  </div>
-</div>
+{# One block for the current season: the stat tiles, the schedule and the
+   results all read from src/_data/smWestVarsity202627.json (numbers, box
+   scores, gameday cards) and src/_data/smWestVarsitySchedule.json (dates,
+   tip times, venues, fetched from Bound). The seasonFixtures filter joins
+   them on date so a game is listed once. The same seasonLog feeds the
+   /timeline/2026-2027/ page, so both update from one file. #}
 {% set seasonLog = smWestVarsity202627 %}
-{% include "jv-2025-26-log.njk" %}
-{% include "gameday-cards.njk" %}
-{% endif %}
-
+{% set seasonSchedule = smWestVarsitySchedule %}
 <div class="b-section-head">
   <div class="b-section-head-left">
-    <span class="b-section-tag">/02 SCHEDULE</span>
-    <h2 class="b-section-title">{{ basketballSeason.seasonLabel }}.</h2>
+    <span class="b-section-tag">/01 THE SEASON</span>
+    <h2 class="b-section-title">{{ basketballSeason.seasonLabel }} varsity.</h2>
   </div>
 </div>
-<section class="bb-schedule" aria-label="Varsity schedule">
-  {% if smWestVarsitySchedule and smWestVarsitySchedule.games and smWestVarsitySchedule.games.length %}
-  <div class="bb-row bb-row-head">
-    <div>Date</div>
-    <div>Opponent</div>
-    <div>Site</div>
-    <div>Time</div>
-    <div>Location</div>
-  </div>
-  {% for game in smWestVarsitySchedule.games %}
-  <article class="bb-row">
-    <div class="bb-date">{{ game.displayDate }}</div>
-    <div class="bb-opp">{{ game.opponent }}</div>
-    <div class="bb-site">{{ game.homeAway or "Site not listed" }}</div>
-    <div class="bb-time">{{ game.time }}</div>
-    <div class="bb-where">{{ game.location or "Location not listed" }}</div>
-    {% if game.note %}<p class="bb-note">{{ game.note }}</p>{% endif %}
-  </article>
-  {% endfor %}
+<section class="bb-season" aria-label="{{ basketballSeason.seasonLabel }} varsity stats, schedule and results">
+  {% include "season-stat-tiles.njk" %}
+  {% include "season-fixtures.njk" %}
+  {% if seasonSchedule and seasonSchedule.games and seasonSchedule.games.length %}
   <p class="bb-source">
-    Source: <a href="{{ smWestVarsitySchedule.sourceUrl }}">{{ smWestVarsitySchedule.sourceName }}</a>.
-    Calendar page: <a href="{{ smWestVarsitySchedule.calendarPage }}">Shawnee Mission West on Bound</a>.
-    {% if smWestVarsitySchedule.fetchedAt %}Fetched {{ smWestVarsitySchedule.fetchedAt }}.{% endif %}
+    Source: <a href="{{ seasonSchedule.sourceUrl }}">{{ seasonSchedule.sourceName }}</a>.
+    Calendar page: <a href="{{ seasonSchedule.calendarPage }}">Shawnee Mission West on Bound</a>.
+    {% if seasonSchedule.fetchedAt %}Fetched {{ seasonSchedule.fetchedAt }}.{% endif %}
   </p>
   {% else %}
   <div class="bb-soon">
@@ -114,6 +92,17 @@ active: basketball
     <p>The saved schedule file has no games. Nothing is filled in by hand.</p>
   </div>
   {% endif %}
+</section>
+
+<div class="b-section-head" id="journey">
+  <div class="b-section-head-left">
+    <span class="b-section-tag">/02 JOURNEY</span>
+    <h2 class="b-section-title">Every team.</h2>
+  </div>
+  <a class="b-section-cta" href="/timeline/">All seasons &rarr;</a>
+</div>
+<section class="cg-journey">
+  {% include "journey-strip.njk" %}
 </section>
 
 <div class="b-section-head">

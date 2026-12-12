@@ -1,0 +1,74 @@
+{#
+  The whole season as one list, one row per game.
+  `seasonSchedule` supplies date, tip time and venue for every game;
+  `seasonLog` supplies the result, box score and gameday card for the ones
+  already played. The seasonFixtures filter joins them on date, so a played
+  game is listed once, and its stat line and card sit inside its own row
+  instead of being repeated further down the page.
+  A played row opens to the full box score and the full-size card. No JS.
+#}
+{% set fixtures = seasonSchedule | seasonFixtures(seasonLog) %}
+{% if fixtures.length %}
+<div class="sf-list">
+  <div class="sf-row sf-head" aria-hidden="true">
+    <span class="sf-date">Date</span>
+    <span class="sf-opp">Opponent</span>
+    <span class="sf-site">Site</span>
+    <span class="sf-out">Result &middot; Tip</span>
+  </div>
+  {% for fx in fixtures %}
+  {% if fx.played %}
+  <details class="sf-row sf-played{% if fx.outcome %} sf-is-{{ fx.outcome | lower }}{% endif %}">
+    <summary>
+      <span class="sf-date">{{ fx.displayDate }}</span>
+      <span class="sf-opp">{{ fx.opponent }}</span>
+      <span class="sf-site">{{ fx.homeAway }}</span>
+      <span class="sf-out">
+        {% if fx.image %}<span class="sf-thumb"><img src="{{ fx.image.src }}" alt="" width="48" height="60" loading="lazy" decoding="async"></span>{% endif %}
+        <span class="sf-out-text">
+          <b class="sf-result">{{ fx.result }}</b>
+          {% if fx.headline.length %}<span class="sf-line">{% for h in fx.headline %}{{ h.value }} {{ h.label }}{% if not loop.last %} &middot; {% endif %}{% endfor %}</span>{% endif %}
+        </span>
+      </span>
+      <span class="sf-more" aria-hidden="true"></span>
+    </summary>
+    <div class="sf-detail">
+      {% if fx.stats.length %}
+      <div class="sf-box">
+        {% for stat in fx.stats %}
+        <div>
+          <span>{{ stat.label }}</span>
+          <strong>{{ stat.value }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if fx.time or fx.location %}
+      <p class="sf-venue">{% if fx.time %}{{ fx.time }}{% endif %}{% if fx.time and fx.location %} &middot; {% endif %}{% if fx.location %}{{ fx.location }}{% endif %}</p>
+      {% endif %}
+      {% if fx.note %}<p class="sf-note">{{ fx.note }}</p>{% endif %}
+      {% if fx.image %}
+      <a class="sf-card" href="{{ fx.image.full }}" target="_blank" rel="noopener">
+        <img src="{{ fx.image.src }}" width="{{ fx.image.width }}" height="{{ fx.image.height }}" alt="{{ fx.image.alt }}" loading="lazy" decoding="async">
+        <span class="sf-card-cap">Gameday card &middot; {{ fx.shortDate }} &middot; {{ fx.opponent }}</span>
+      </a>
+      {% endif %}
+    </div>
+  </details>
+  {% else %}
+  <div class="sf-row sf-ahead">
+    <span class="sf-date">{{ fx.displayDate }}</span>
+    <span class="sf-opp">{{ fx.opponent }}</span>
+    <span class="sf-site">{{ fx.homeAway or "Site not listed" }}</span>
+    <span class="sf-out">
+      <span class="sf-out-text">
+        <span class="sf-time">{{ fx.time }}</span>
+        {% if fx.location and fx.location != fx.time %}<span class="sf-venue">{{ fx.location }}</span>{% endif %}
+      </span>
+    </span>
+    {% if fx.note %}<p class="sf-note">{{ fx.note }}</p>{% endif %}
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}

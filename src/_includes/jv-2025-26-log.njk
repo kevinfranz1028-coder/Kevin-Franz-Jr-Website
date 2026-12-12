@@ -1,14 +1,6 @@
 {% set log = seasonLog if seasonLog is defined else bvswJv202526 %}
 <section class="jv-log" aria-label="{{ log.season }} {{ log.team }} stats and games">
-  <p class="jv-line">{{ log.line }}</p>
-  <div class="jv-stats">
-    {% for stat in log.stats %}
-    <div>
-      <span>{{ stat.label }}</span>
-      <strong>{{ stat.value }}</strong>
-    </div>
-    {% endfor %}
-  </div>
+  {% include "season-stat-tiles.njk" %}
   <div class="jv-games">
     <div class="jv-game jv-game-head">
       <span>Date</span><span>Opponent</span><span>Loc</span><span class="jv-result">Result</span>
