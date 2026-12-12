@@ -101,8 +101,8 @@
       "stats": [
         { "label": "PTS", "value": "5" },
         { "label": "REB", "value": "1" },
-        { "label": "OREB", "value": "—" },
-        { "label": "DREB", "value": "—" },
+        { "label": "OREB", "value": "0" },
+        { "label": "DREB", "value": "1" },
         { "label": "AST", "value": "1" },
         { "label": "STL", "value": "—" },
         { "label": "BLK", "value": "—" },
