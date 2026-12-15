@@ -54,8 +54,19 @@ active: home
       <p class="cg-fact-label">Basketball</p>
       <h2>Guard / forward.</h2>
       {% set seasonNow = smWestVarsity202627 | seasonSnapshot %}
-      {% if seasonNow.sentence %}<p>{{ seasonNow.sentence }}</p>{% endif %}
-      <p>{{ player.aauTeam }} &middot; 10-3 &middot; 8.2 PPG &middot; 5.5 RPG &middot; 2.8 APG.</p>
+      {% if seasonNow.context or seasonNow.highlight %}
+      <p class="cg-season-main">
+        {% if seasonNow.context %}<span class="cg-season-context">{{ seasonNow.context }}</span>{% endif %}
+        {% if seasonNow.highlight %}<span class="cg-season-rates">{{ seasonNow.highlight }}</span>{% endif %}
+      </p>
+      {% endif %}
+      {% if seasonNow.line %}
+      <details class="cg-season-more">
+        <summary>Full season stats</summary>
+        <p>{{ seasonNow.line }}</p>
+      </details>
+      {% endif %}
+      <p class="cg-season-club">{{ player.aauTeam }} &middot; 10-3 &middot; 8.2 PPG &middot; 5.5 RPG &middot; 2.8 APG.</p>
     </article>
     <article class="cg-fact">
       <p class="cg-fact-label">Academics</p>

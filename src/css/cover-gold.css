@@ -352,6 +352,42 @@ a:focus-visible, button:focus-visible {
 }
 .cg-fact p { margin: 0; color: var(--gray); font-size: 16px; line-height: 1.5; }
 .cg-fact p + p { margin-top: 10px; color: var(--black); }
+.cg-season-context {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.cg-season-rates {
+  display: block;
+  margin-top: 6px;
+  color: var(--black);
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cg-season-more { margin-top: 10px; }
+.cg-season-more summary {
+  cursor: pointer;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.cg-season-more summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.cg-season-more p {
+  margin: 8px 0 0;
+  color: var(--gray);
+  overflow-wrap: anywhere;
+}
+.cg-fact p.cg-season-club { margin-top: 10px; color: var(--black); }
 .cg-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
