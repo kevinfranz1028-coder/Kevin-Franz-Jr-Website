@@ -14,6 +14,9 @@
   <div class="bj-rail" tabindex="0" role="region" aria-label="Basketball journey, oldest to newest">
     <div class="bj-track">
       {% for card in collections.timeline | journeyCards %}
+        {% set isJv202526 = card.name == "BVSW JV" and card.when == "Winter 2025-26" %}
+        {% if hideJv202526 and isJv202526 %}
+        {% else %}
         {% if card.stageLabel %}
         <div class="bj-mark">{{ card.stageLabel }}</div>
         {% endif %}
@@ -46,6 +49,7 @@
           </a>
           <span class="bj-dot" aria-hidden="true"></span>
         </div>
+        {% endif %}
       {% endfor %}
     </div>
   </div>

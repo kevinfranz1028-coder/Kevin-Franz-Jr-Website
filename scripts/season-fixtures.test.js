@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("path");
-const { seasonFixtures, headlineStats, seasonYears } = require("../lib/seasonFixtures");
+const { seasonFixtures, headlineStats, seasonYears, seasonSnapshot } = require("../lib/seasonFixtures");
 
 const root = path.join(__dirname, "..");
 const schedule = require(path.join(root, "src/_data/smWestVarsitySchedule.json"));
@@ -108,4 +108,45 @@ test("missing or malformed data returns an empty list rather than throwing", fun
   assert.deepEqual(seasonFixtures(null, null), []);
   assert.deepEqual(seasonFixtures({}, {}), []);
   assert.deepEqual(seasonFixtures({ games: "nope" }, { games: 3 }), []);
+});
+
+test("seasonSnapshot keeps recorded season stats and drops dash placeholders", function() {
+  const snap = seasonSnapshot(log);
+  assert.equal(snap.heading, "SM West Varsity 2026-27");
+  assert.ok(snap.parts.includes("4 GP"));
+  assert.ok(snap.parts.includes("team record 2-2"));
+  assert.ok(snap.parts.includes("9.8 PPG"));
+  assert.ok(snap.parts.includes("4.8 RPG"));
+  assert.ok(snap.parts.includes("2.0 APG"));
+  assert.ok(snap.parts.includes("51.9 FG%"));
+  snap.parts.forEach(function(part) {
+    assert.equal(part.includes("—"), false);
+    assert.equal(/\b(TO|AST\/TO|STL|BLK|MIN|\+\/-)\b/.test(part), false);
+  });
+  assert.equal(snap.sentence.startsWith("SM West Varsity 2026-27: "), true);
+  assert.equal(snap.sentence.endsWith("."), true);
+  assert.equal(snap.ticker.includes("9.8 PPG"), true);
+  assert.equal(snap.ticker.includes("—"), false);
+
+  const partial = seasonSnapshot({
+    team: "SM West Varsity",
+    season: "2026-27",
+    stats: [
+      { label: "GP", value: "4" },
+      { label: "AST/TO", value: "—" },
+      { label: "STL", value: "-" },
+      { label: "MIN", value: "" }
+    ]
+  });
+  assert.deepEqual(partial.parts, ["4 GP"]);
+  assert.equal(partial.sentence, "SM West Varsity 2026-27: 4 GP.");
+
+  assert.deepEqual(seasonSnapshot(null), {
+    heading: "",
+    parts: [],
+    line: "",
+    tape: "",
+    ticker: "",
+    sentence: ""
+  });
 });

@@ -28,7 +28,7 @@ Shooting 46/38 is a big jump from the 39/32 I shot in the BVSW JV season last wi
 
 ## Last winter, for the record
 
-The 2025-26 BVSW JV season is on the [Basketball page](/basketball/). The team went 7-14. I played in 19 of the 21 games, with 17 starts, and averaged 5.6 points, 4.0 rebounds and 2.5 assists with a 2.18 assist-to-turnover ratio.
+The 2025-26 BVSW JV season is on the [timeline](/timeline/2025-2026-bvsw-jv/). The team went 7-14. I played in 19 of the 21 games, with 17 starts, and averaged 5.6 points, 4.0 rebounds and 2.5 assists with a 2.18 assist-to-turnover ratio.
 
 It wasn't a winning season, but the assist-to-turnover number is the one I keep coming back to.
 

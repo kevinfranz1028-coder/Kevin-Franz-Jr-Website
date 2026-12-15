@@ -58,7 +58,6 @@ active: basketball
       <p class="bb-card-meta">{{ basketballSeason.school }} {{ basketballSeason.mascot }}</p>
       <p class="bb-card-meta">{{ basketballSeason.level }} &middot; {{ basketballSeason.seasonLabel }}</p>
       <p class="bb-honor">{{ basketballSeason.honor }}</p>
-      <a class="bb-card-link" href="{{ basketballSeason.jvSeasonHref }}">{{ basketballSeason.jvSeasonLabel }} &rarr;</a>
     </div>
   </div>
 </section>
@@ -102,6 +101,8 @@ active: basketball
   <a class="b-section-cta" href="/timeline/">All seasons &rarr;</a>
 </div>
 <section class="cg-journey">
+  {# Winter 2025-26 BVSW JV stays on the timeline. It is not repeated here. #}
+  {% set hideJv202526 = true %}
   {% include "journey-strip.njk" %}
 </section>
 
@@ -120,8 +121,6 @@ active: basketball
     <p class="bb-kicker bb-kicker-ink">/04 RECRUITING</p>
     <h2>For coaches &amp; scouts.</h2>
     <p>Find Kevin's profile across major recruiting platforms. For direct inquiries, contact the family.</p>
-    <p>The {{ basketballSeason.jvSeasonLabel }} season, with its stats and games, is on the journey.</p>
-    <a class="bb-card-link" href="{{ basketballSeason.jvSeasonHref }}">{{ basketballSeason.jvSeasonLabel }} &rarr;</a>
     <div class="bb-contact-links">
       <a href="mailto:{{ player.parentEmail }}">{{ player.parentEmail }}</a>
       <a href="tel:{{ player.parentPhone }}">{{ player.parentPhone }}</a>

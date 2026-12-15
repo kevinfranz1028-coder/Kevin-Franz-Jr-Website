@@ -1,6 +1,6 @@
 const { DateTime } = require("luxon");
 const { jvPlayerLine, jvGameUrl } = require("./lib/jvPlayerLine");
-const { seasonFixtures } = require("./lib/seasonFixtures");
+const { seasonFixtures, seasonSnapshot } = require("./lib/seasonFixtures");
 
 module.exports = function(eleventyConfig) {
   // Copy static assets
@@ -165,6 +165,13 @@ module.exports = function(eleventyConfig) {
   // recorded game log, so a played game is never listed twice.
   eleventyConfig.addFilter("seasonFixtures", function(schedule, log) {
     return seasonFixtures(schedule, log);
+  });
+
+  // Heading and recorded stat parts for the current season file. Dash
+  // placeholders are omitted so the home page never shows a stat the file
+  // does not track.
+  eleventyConfig.addFilter("seasonSnapshot", function(log) {
+    return seasonSnapshot(log);
   });
 
   eleventyConfig.addFilter("teamLine", function(team) {
