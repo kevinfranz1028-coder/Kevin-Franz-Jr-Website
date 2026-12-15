@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("path");
-const { seasonFixtures, headlineStats, seasonYears } = require("../lib/seasonFixtures");
+const { seasonFixtures, headlineStats, seasonYears, seasonSnapshot } = require("../lib/seasonFixtures");
 
 const root = path.join(__dirname, "..");
 const schedule = require(path.join(root, "src/_data/smWestVarsitySchedule.json"));
@@ -108,4 +108,70 @@ test("missing or malformed data returns an empty list rather than throwing", fun
   assert.deepEqual(seasonFixtures(null, null), []);
   assert.deepEqual(seasonFixtures({}, {}), []);
   assert.deepEqual(seasonFixtures({ games: "nope" }, { games: 3 }), []);
+});
+
+test("seasonSnapshot keeps recorded season stats and drops dash placeholders", function() {
+  const snap = seasonSnapshot(log);
+  assert.equal(snap.heading, "SM West Varsity 2026-27");
+  assert.ok(snap.parts.includes("4 GP"));
+  assert.ok(snap.parts.includes("team record 2-2"));
+  assert.ok(snap.parts.includes("9.8 PPG"));
+  assert.ok(snap.parts.includes("4.8 RPG"));
+  assert.ok(snap.parts.includes("2.0 APG"));
+  assert.ok(snap.parts.includes("51.9 FG%"));
+  snap.parts.forEach(function(part) {
+    assert.equal(part.includes("—"), false);
+    assert.equal(/\b(TO|AST\/TO|STL|BLK|MIN|\+\/-)\b/.test(part), false);
+  });
+  assert.equal(snap.parts.length, 16);
+  assert.equal(snap.context, "SM West Varsity 2026-27 · 4 GP · team record 2-2");
+  assert.equal(snap.highlight, "9.8 PPG · 4.8 RPG · 2.0 APG · 51.9 FG%");
+  assert.equal(snap.ticker, "SM West Varsity 2026-27  ·  9.8 PPG  ·  4.8 RPG  ·  2.0 APG");
+  assert.equal(snap.ticker.includes("FG%"), false);
+  assert.equal(snap.ticker.includes("PTS"), false);
+  assert.equal(snap.sentence.startsWith("SM West Varsity 2026-27: "), true);
+  assert.equal(snap.sentence.endsWith("."), true);
+  assert.equal(snap.ticker.includes("—"), false);
+
+  const partial = seasonSnapshot({
+    team: "SM West Varsity",
+    season: "2026-27",
+    stats: [
+      { label: "GP", value: "4" },
+      { label: "AST/TO", value: "—" },
+      { label: "STL", value: "-" },
+      { label: "MIN", value: "" }
+    ]
+  });
+  assert.deepEqual(partial.parts, ["4 GP"]);
+  assert.equal(partial.sentence, "SM West Varsity 2026-27: 4 GP.");
+  assert.equal(partial.context, "SM West Varsity 2026-27 · 4 GP");
+  assert.equal(partial.highlight, "");
+  assert.equal(partial.ticker, "SM West Varsity 2026-27");
+
+  const reordered = seasonSnapshot({
+    team: "SM West Varsity",
+    season: "2026-27",
+    stats: [
+      { label: "FG%", value: "51.9" },
+      { label: "APG", value: "2.0" },
+      { label: "PPG", value: "9.8" },
+      { label: "RPG", value: "—" },
+      { label: "RECORD", value: "2-2" }
+    ]
+  });
+  assert.equal(reordered.highlight, "9.8 PPG · 2.0 APG · 51.9 FG%");
+  assert.equal(reordered.ticker, "SM West Varsity 2026-27  ·  9.8 PPG  ·  2.0 APG");
+  assert.equal(reordered.context, "SM West Varsity 2026-27 · team record 2-2");
+
+  assert.deepEqual(seasonSnapshot(null), {
+    heading: "",
+    parts: [],
+    context: "",
+    highlight: "",
+    line: "",
+    tape: "",
+    ticker: "",
+    sentence: ""
+  });
 });

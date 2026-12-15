@@ -30,7 +30,8 @@ active: home
 
 <div class="cg-ticker">
   <div class="cg-ticker-track">
-    {% set tape = "Class of " + (player.class or "2028") + "  ·  " + (player.position or "SG/SF") + "  ·  " + player.highSchool + "  ·  " + player.location + "  ·  " + player.aauTeam + "  ·  10-3  ·  8.2 PPG  ·  5.5 RPG  ·  2.8 APG  ·  GPA " + player.gpa + "  ·  " + player.gpaWeighted + " weighted  ·  JV 2025–26  5.6 PPG  ·  4.0 RPG  ·  2.5 APG  ·  2.18 AST/TO  ·  #" + player.jersey %}
+    {% set seasonNow = smWestVarsity202627 | seasonSnapshot %}
+    {% set tape = "Class of " + (player.class or "2028") + "  ·  " + (player.position or "SG/SF") + "  ·  " + player.highSchool + "  ·  " + player.location + "  ·  " + player.aauTeam + "  ·  10-3  ·  8.2 PPG  ·  5.5 RPG  ·  2.8 APG  ·  GPA " + player.gpa + "  ·  " + player.gpaWeighted + " weighted  ·  " + seasonNow.ticker + "  ·  #" + player.jersey %}
     <p><span>{{ tape }}</span><span aria-hidden="true">{{ tape }}</span></p>
     <p aria-hidden="true"><span>{{ tape }}</span><span>{{ tape }}</span></p>
   </div>
@@ -52,8 +53,20 @@ active: home
     <article class="cg-fact">
       <p class="cg-fact-label">Basketball</p>
       <h2>Guard / forward.</h2>
-      <p>JV 2025&ndash;26: 19 games, team record 7&ndash;14, 5.6 PPG &middot; 4.0 RPG &middot; 2.5 APG &middot; 2.18 AST/TO.</p>
-      <p>{{ player.aauTeam }} &middot; 10-3 &middot; 8.2 PPG &middot; 5.5 RPG &middot; 2.8 APG.</p>
+      {% set seasonNow = smWestVarsity202627 | seasonSnapshot %}
+      {% if seasonNow.context or seasonNow.highlight %}
+      <p class="cg-season-main">
+        {% if seasonNow.context %}<span class="cg-season-context">{{ seasonNow.context }}</span>{% endif %}
+        {% if seasonNow.highlight %}<span class="cg-season-rates">{{ seasonNow.highlight }}</span>{% endif %}
+      </p>
+      {% endif %}
+      {% if seasonNow.line %}
+      <details class="cg-season-more">
+        <summary>Full season stats</summary>
+        <p>{{ seasonNow.line }}</p>
+      </details>
+      {% endif %}
+      <p class="cg-season-club">{{ player.aauTeam }} &middot; 10-3 &middot; 8.2 PPG &middot; 5.5 RPG &middot; 2.8 APG.</p>
     </article>
     <article class="cg-fact">
       <p class="cg-fact-label">Academics</p>
