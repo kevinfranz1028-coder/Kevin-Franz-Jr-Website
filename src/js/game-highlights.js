@@ -7,12 +7,15 @@
     link.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      if (box.classList.contains("is-playing") || box.querySelector("iframe")) return;
       var frame = document.createElement("iframe");
       frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(box.dataset.video) + "?autoplay=1&rel=0";
       frame.title = box.dataset.title || "Game highlights";
       frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       frame.allowFullscreen = true;
       frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.setAttribute("width", "280");
+      frame.setAttribute("height", "158");
       box.classList.add("is-playing");
       box.appendChild(frame);
       frame.focus();
