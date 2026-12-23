@@ -75,7 +75,16 @@ active: home
       {% if seasonNow.line %}
       <details class="cg-season-more">
         <summary>Full season stats</summary>
-        <p>{{ seasonNow.line }}</p>
+        <dl class="cg-season-grid">
+          {% for stat in smWestVarsity202627.stats %}
+          {% if stat.value and stat.value != "—" and stat.value != "-" %}
+          <div>
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </dl>
       </details>
       {% endif %}
       <p class="cg-season-club">{{ player.aauTeam }} &middot; 10-3 &middot; 8.2 PPG &middot; 5.5 RPG &middot; 2.8 APG.</p>

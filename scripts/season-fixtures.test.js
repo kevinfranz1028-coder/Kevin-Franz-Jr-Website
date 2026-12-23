@@ -52,7 +52,17 @@ test("every recorded result, stat line and graphic lands on its fixture", functi
     assert.equal(row.stats, game.stats);
     assert.equal(row.image, game.image || null);
   });
-  assert.equal(rows.filter(function(r) { return r.image; }).length, 3);
+  assert.equal(rows.filter(function(r) { return r.image; }).length, 6);
+  const videoIds = rows.filter(function(r) { return r.video && r.video.id; }).map(function(r) { return r.video.id; });
+  assert.deepEqual(videoIds, [
+    "7-JcHx13RJo",
+    "SWjR62e6DnQ",
+    "UIJsBzaYtBQ",
+    "xRVmI8xowrI",
+    "5Mf6FkxoAhU",
+    "ZT1jw_u_KBM"
+  ]);
+  assert.equal(videoIds.includes("yZ7ytWYEiOg"), false);
 });
 
 test("rows run oldest first and cross into the second calendar year", function() {
@@ -113,20 +123,25 @@ test("missing or malformed data returns an empty list rather than throwing", fun
 test("seasonSnapshot keeps recorded season stats and drops dash placeholders", function() {
   const snap = seasonSnapshot(log);
   assert.equal(snap.heading, "SM West Varsity 2026-27");
-  assert.ok(snap.parts.includes("4 GP"));
-  assert.ok(snap.parts.includes("team record 2-2"));
-  assert.ok(snap.parts.includes("9.8 PPG"));
-  assert.ok(snap.parts.includes("4.8 RPG"));
-  assert.ok(snap.parts.includes("2.0 APG"));
-  assert.ok(snap.parts.includes("51.9 FG%"));
+  assert.ok(snap.parts.includes("6 GP"));
+  assert.ok(snap.parts.includes("team record 3-3"));
+  assert.ok(snap.parts.includes("8.5 PPG"));
+  assert.ok(snap.parts.includes("3.0 RPG"));
+  assert.ok(snap.parts.includes("2.5 APG"));
+  assert.ok(snap.parts.includes("51.3 FG%"));
+  assert.ok(snap.parts.includes("15 TO"));
+  assert.ok(snap.parts.includes("1.00 AST/TO"));
+  assert.ok(snap.parts.includes("2 STL"));
+  assert.ok(snap.parts.includes("0 BLK"));
+  assert.ok(snap.parts.includes("147 MIN"));
+  assert.ok(snap.parts.includes("-2 +/-"));
   snap.parts.forEach(function(part) {
     assert.equal(part.includes("—"), false);
-    assert.equal(/\b(TO|AST\/TO|STL|BLK|MIN|\+\/-)\b/.test(part), false);
   });
-  assert.equal(snap.parts.length, 16);
-  assert.equal(snap.context, "SM West Varsity 2026-27 · 4 GP · team record 2-2");
-  assert.equal(snap.highlight, "9.8 PPG · 4.8 RPG · 2.0 APG · 51.9 FG%");
-  assert.equal(snap.ticker, "SM West Varsity 2026-27  ·  9.8 PPG  ·  4.8 RPG  ·  2.0 APG");
+  assert.equal(snap.parts.length, 22);
+  assert.equal(snap.context, "SM West Varsity 2026-27 · 6 GP · team record 3-3");
+  assert.equal(snap.highlight, "8.5 PPG · 3.0 RPG · 2.5 APG · 51.3 FG%");
+  assert.equal(snap.ticker, "SM West Varsity 2026-27  ·  8.5 PPG  ·  3.0 RPG  ·  2.5 APG");
   assert.equal(snap.ticker.includes("FG%"), false);
   assert.equal(snap.ticker.includes("PTS"), false);
   assert.equal(snap.sentence.startsWith("SM West Varsity 2026-27: "), true);
@@ -185,7 +200,9 @@ test("seasonMain reads the coach-facing numbers straight from the season file", 
     assert.equal(stat.value, String(source.value));
   });
   assert.equal(season.all.length, log.stats.length);
-  assert.match(season.throughIso, /^20(26|27)-\d{2}-\d{2}$/);
+  assert.equal(season.throughIso, "2026-12-18");
+  assert.equal(season.gp, "6");
+  assert.equal(season.record, "3-3");
 });
 
 test("seasonMain shows a dash, never a zero, for a stat that is not reported", function() {

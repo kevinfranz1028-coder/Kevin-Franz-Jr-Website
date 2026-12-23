@@ -5,7 +5,9 @@
   already played. The seasonFixtures filter joins them on date, so a played
   game is listed once, and its stat line and card sit inside its own row
   instead of being repeated further down the page.
-  A played row opens to the full box score and the full-size card. No JS.
+  A played row opens to the full box score, the full-size card, and that
+  game's highlight. The highlight thumbnail is a YouTube link until the
+  page script swaps in a privacy-enhanced player.
 #}
 {% set fixtures = seasonSchedule | seasonFixtures(seasonLog) %}
 {% if fixtures.length %}
@@ -47,11 +49,26 @@
       <p class="sf-venue">{% if fx.time %}{{ fx.time }}{% endif %}{% if fx.time and fx.location %} &middot; {% endif %}{% if fx.location %}{{ fx.location }}{% endif %}</p>
       {% endif %}
       {% if fx.note %}<p class="sf-note">{{ fx.note }}</p>{% endif %}
-      {% if fx.image %}
-      <a class="sf-card" href="{{ fx.image.full }}" target="_blank" rel="noopener">
-        <img src="{{ fx.image.src }}" width="{{ fx.image.width }}" height="{{ fx.image.height }}" alt="{{ fx.image.alt }}" loading="lazy" decoding="async">
-        <span class="sf-card-cap">Gameday card &middot; {{ fx.shortDate }} &middot; {{ fx.opponent }}</span>
-      </a>
+      {% if fx.image or (fx.video and fx.video.id) %}
+      <div class="sf-media">
+        {% if fx.image %}
+        <a class="sf-card" href="{{ fx.image.full }}" target="_blank" rel="noopener">
+          <img src="{{ fx.image.src }}" width="{{ fx.image.width }}" height="{{ fx.image.height }}" alt="{{ fx.image.alt }}" loading="lazy" decoding="async">
+          <span class="sf-card-cap">Gameday card &middot; {{ fx.shortDate }} &middot; {{ fx.opponent }}</span>
+        </a>
+        {% endif %}
+        {% if fx.video and fx.video.id %}
+        <div class="sf-film-wrap">
+          <div class="sf-film" data-video="{{ fx.video.id }}" data-title="{{ fx.video.title }}">
+            <a href="{{ fx.video.url }}" target="_blank" rel="noopener noreferrer" aria-label="Play highlights: {{ fx.video.title }}">
+              <img src="{{ fx.video.poster }}" width="1280" height="720" alt="" loading="lazy" decoding="async">
+              <span class="sf-film-play" aria-hidden="true"></span>
+            </a>
+          </div>
+          <span class="sf-film-cap">Highlights &middot; {{ fx.shortDate }} &middot; {{ fx.opponent }} &middot; <a href="{{ fx.video.url }}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></span>
+        </div>
+        {% endif %}
+      </div>
       {% endif %}
     </div>
   </details>
