@@ -14,8 +14,8 @@
       frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       frame.allowFullscreen = true;
       frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.setAttribute("width", "640");
-      frame.setAttribute("height", "360");
+      frame.setAttribute("width", "280");
+      frame.setAttribute("height", "158");
       box.classList.add("is-playing");
       box.appendChild(frame);
       frame.focus();
