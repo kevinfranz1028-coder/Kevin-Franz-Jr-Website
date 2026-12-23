@@ -1,6 +1,6 @@
 const { DateTime } = require("luxon");
 const { jvPlayerLine, jvGameUrl } = require("./lib/jvPlayerLine");
-const { seasonFixtures, seasonSnapshot } = require("./lib/seasonFixtures");
+const { seasonFixtures, seasonSnapshot, seasonMain, upcomingFixtures } = require("./lib/seasonFixtures");
 
 module.exports = function(eleventyConfig) {
   // Copy static assets
@@ -172,6 +172,24 @@ module.exports = function(eleventyConfig) {
   // does not track.
   eleventyConfig.addFilter("seasonSnapshot", function(log) {
     return seasonSnapshot(log);
+  });
+
+  // Main stats, games played, team record and "through" date for /coach/ and
+  // /resume/. Anything the season file does not record comes back as a dash.
+  eleventyConfig.addFilter("seasonMain", function(log) {
+    return seasonMain(log);
+  });
+
+  // Games on or after today, Kansas time. The page also drops games as they
+  // pass between builds (see src/js/coach-view.js).
+  eleventyConfig.addFilter("upcomingFixtures", function(schedule, log) {
+    return upcomingFixtures(schedule, log, DateTime.now().setZone("America/Chicago").toISODate());
+  });
+
+  // "2026-12-11" -> "Dec 11, 2026"
+  eleventyConfig.addFilter("isoDate", function(iso) {
+    const date = DateTime.fromISO(String(iso || ""), { zone: "utc" });
+    return date.isValid ? date.toFormat("LLL d, yyyy") : "";
   });
 
   eleventyConfig.addFilter("teamLine", function(team) {
