@@ -3,7 +3,7 @@
     <div>
       <div class="b-footer-display">FRANZ JR<br><span style="color:var(--b-green-bright)">'{{ player.class | default('2028') | replace('20','') }}.</span></div>
       <p style="font-size:15px; line-height:1.6; color:#E7E1D4; max-width:340px; margin-top:16px;">
-        {% if active == "basketball" %}
+        {% if active in ["basketball", "coach", "resume"] %}
         Junior year at {{ player.highSchool or "Shawnee Mission West" }}.
         {% else %}
         {{ player.height or "6'1\"" }} / {{ player.weight or "190" }} lb guard-forward out of {{ player.highSchool or "Shawnee Mission West" }}. Interested in meteorology or media.
@@ -16,6 +16,8 @@
         {% for link in navigation.links %}
           <li><a href="{{ link.url }}">{{ link.text }}</a></li>
         {% endfor %}
+        <li><a href="/coach/">Coach View</a></li>
+        <li><a href="/resume/">Recruiting r&eacute;sum&eacute;</a></li>
         <li><a href="/timeline/">Timeline</a></li>
         <li><a href="/timeline/2023-2024/">Middle school highlights</a></li>
       </ul>
@@ -51,7 +53,7 @@
   </div>
   <div class="b-footer-bottom">
     <span>&copy; 2026 KEVIN FRANZ JR</span>
-    {% if active == "basketball" %}
+    {% if active in ["basketball", "coach", "resume"] %}
     <span>SM WEST &middot; CLASS OF {{ player.class or "2028" }}</span>
     {% else %}
     <span>SM WEST &middot; #{{ player.jersey or "28" }} &middot; {{ player.position or "SG/SF" }} &middot; CLASS OF {{ player.class or "2028" }}</span>

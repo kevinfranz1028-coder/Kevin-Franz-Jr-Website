@@ -180,6 +180,36 @@ a:focus-visible, button:focus-visible {
 .b-nav-toggle[aria-expanded="true"] { background: var(--gold); color: var(--black); }
 .b-nav-toggle[aria-expanded="true"] .b-nav-toggle-bars span { background: var(--black); }
 .b-nav > .b-nav-cta, .b-nav-cta-inline { display: none !important; }
+.b-nav-coach {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--black) !important;
+  font-family: "Barlow", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.b-nav-coach:hover, .b-nav-coach[aria-current="page"] { background: transparent; color: var(--gold) !important; }
+@media (max-width: 429px) {
+  .b-nav { column-gap: 8px; }
+  .b-nav-coach { padding: 8px 9px; font-size: 11px; letter-spacing: 0.08em; }
+}
+@media (max-width: 389px) {
+  .b-nav-toggle-bars { display: none; }
+}
+@media (max-width: 345px) {
+  .b-nav { padding-left: 10px; padding-right: 10px; column-gap: 6px; }
+  .b-nav-brand { gap: 6px; font-size: 23px; }
+  .b-nav-coach { padding: 8px 7px; }
+}
 
 @media (min-width: 1100px) {
   .b-nav { flex-wrap: nowrap; padding: 0 28px; min-height: 68px; }
@@ -200,6 +230,12 @@ a:focus-visible, button:focus-visible {
     border-bottom: 0;
   }
   .b-nav-links a.active { box-shadow: inset 0 -3px 0 var(--gold); }
+  .b-nav-brand { flex: none; white-space: nowrap; }
+  .b-nav-links { flex: 1; column-gap: 12px; }
+  .b-nav-coach { order: 1; margin-left: 0; min-height: 40px; }
+}
+@media (min-width: 1360px) {
+  .b-nav-links { column-gap: 16px; }
 }
 
 /* ---------- Cover ---------- */
@@ -532,6 +568,32 @@ a:focus-visible, button:focus-visible {
   .cg-toc a:nth-child(odd) { border-right: 1px solid var(--black); }
   .cg-latest a, .cg-toc a { padding: 22px 28px; }
   .cg-latest h3 { padding: 28px 40px 8px; }
+}
+
+/* ---------- For coaches: Coach View and résumé links on the home page ---------- */
+.cg-oneview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 32px 16px;
+  background: var(--white);
+  border-top: 2px solid var(--black);
+}
+.cg-oneview .cg-kicker { margin: 0; color: var(--gray); }
+.cg-oneview h2 {
+  margin: 8px 0 0;
+  font-size: clamp(48px, 13vw, 92px) !important;
+  line-height: 0.86 !important;
+}
+.cg-oneview p + h2 + p { margin: 14px 0 0; max-width: 34rem; font-size: 17px; }
+.cg-oneview-cta { display: flex; flex-wrap: wrap; gap: 10px; align-self: end; }
+.cg-btn-line { background: transparent; border-color: var(--black); }
+@media (min-width: 800px) {
+  .cg-oneview {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+    padding: 44px 40px;
+  }
 }
 
 /* ---------- For coaches ---------- */

@@ -1,0 +1,126 @@
+---
+layout: broadcast.njk
+title: Coach View
+description: "Kevin Franz Jr. for college coaches: varsity stats, film, academics and upcoming games on one page."
+permalink: /coach/
+active: coach
+pageCss: /css/coach.css
+pageJs: /js/coach-view.js
+---
+{% set season = smWestVarsity202627 | seasonMain %}
+{% set upcoming = smWestVarsitySchedule | upcomingFixtures(smWestVarsity202627) %}
+{% set film = recruiting.film %}
+{% set updated = recruiting.updated if recruiting.updated > season.throughIso else season.throughIso %}
+
+<main class="cv">
+  <header class="cv-head">
+    <img class="cv-photo" src="/images/varsity/coach-view-smw.jpg" width="412" height="412" alt="{{ player.name }} in a Shawnee Mission West Vikings uniform">
+    <div class="cv-id">
+      <p class="cg-kicker">Coach View &middot; Basketball</p>
+      <h1>{{ player.name }}</h1>
+      <p class="cv-line">{{ player.position }} &middot; {{ player.highSchool }} &middot; Class of {{ player.class }}</p>
+      <p class="cv-reach">
+        <a href="mailto:{{ player.parentEmail }}">{{ player.parentEmail }}</a>
+        <a href="tel:{{ player.parentPhone }}">{{ player.parentPhone }}</a>
+      </p>
+    </div>
+    <div class="cv-actions">
+      <a class="cg-btn" href="/resume/">R&eacute;sum&eacute;</a>
+      <button class="cg-btn cg-btn-ghost" type="button" data-print>Print</button>
+    </div>
+  </header>
+
+  <div class="cv-grid">
+    <section class="cv-card" aria-labelledby="cv-profile">
+      <h2 class="cv-label" id="cv-profile">/01 Profile</h2>
+      <dl class="cv-facts">
+        <div><dt>Height</dt><dd>{{ player.height }}</dd></div>
+        <div><dt>Weight</dt><dd>{{ player.weight }} lb</dd></div>
+        <div><dt>Position</dt><dd>{{ player.position }}</dd></div>
+        <div><dt>Class</dt><dd>{{ player.class }}</dd></div>
+        <div><dt>School</dt><dd>{{ player.highSchool }}</dd></div>
+        <div><dt>Club</dt><dd>{{ player.aauTeam }}</dd></div>
+        <div><dt>Home</dt><dd>{{ player.location }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="cv-card" aria-labelledby="cv-season">
+      <h2 class="cv-label" id="cv-season">/02 {{ season.heading }}</h2>
+      <dl class="cv-main">
+        {% for stat in season.main %}
+        <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+        {% endfor %}
+      </dl>
+      <dl class="cv-facts cv-facts-pair">
+        <div><dt>Games played</dt><dd>{{ season.gp }}</dd></div>
+        <div><dt>Team record</dt><dd>{{ season.record }}</dd></div>
+      </dl>
+      <details class="cv-full">
+        <summary>Full season stats<span class="sf-more" aria-hidden="true"></span></summary>
+        <dl>
+          {% for stat in season.all %}
+          <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+          {% endfor %}
+        </dl>
+        <p class="cv-note">&mdash; means not reported.</p>
+      </details>
+      {% if season.throughIso %}<p class="cv-note">Through {{ season.throughIso | isoDate }}.</p>{% endif %}
+    </section>
+
+    <section class="cv-card cv-film" aria-labelledby="cv-film">
+      <h2 class="cv-label" id="cv-film">/03 Film</h2>
+      <div class="cv-video" data-video="{{ film.id }}" data-title="{{ player.name }} highlight video">
+        <a href="{{ film.url }}" target="_blank" rel="noopener noreferrer" aria-label="Play the highlight video">
+          <img src="{{ film.poster }}" width="1280" height="720" alt="{{ player.name }} driving with the ball">
+          <span class="cv-play" aria-hidden="true"></span>
+        </a>
+      </div>
+      <p class="cv-note cv-credit">
+        <span>{{ film.title }}</span>
+        <a href="{{ film.url }}" target="_blank" rel="noopener noreferrer"><span class="cv-screen">YouTube &rarr;</span><span class="cv-paper">{{ film.url | replace("https://", "") }}</span></a>
+      </p>
+    </section>
+
+    <section class="cv-card" aria-labelledby="cv-academics">
+      <h2 class="cv-label" id="cv-academics">/04 Academics &amp; honors</h2>
+      <p class="cv-gpa"><strong>{{ player.gpa }}</strong> <span>GPA ({{ player.gpaWeighted }} weighted), through 10th grade</span></p>
+      <ul class="cv-list">
+        {% for item in recruiting.academics %}<li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% for honor in recruiting.honors %}
+      <p class="cv-honor">{{ honor }}</p>
+      {% endfor %}
+    </section>
+
+    {% if upcoming.length %}
+    <section class="cv-card cv-next" aria-labelledby="cv-next" data-upcoming data-show="4">
+      <h2 class="cv-label" id="cv-next">/05 Upcoming games</h2>
+      <ol>
+        {% for game in upcoming %}
+        <li data-date="{{ game.iso }}"{% if loop.index > 4 %} hidden{% endif %}>
+          <time datetime="{{ game.iso }}">{{ game.shortDate }}</time>
+          <span><strong>{{ game.opponent }}</strong>{% if game.homeAway and game.homeAway != "TBD" %} <em>{{ game.homeAway }}</em>{% endif %}</span>
+          <span class="cv-tip">{{ game.time or "TBD" }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      <a class="cv-more" href="/basketball/">Full schedule &rarr;</a>
+    </section>
+    {% endif %}
+
+    <section class="cv-card" aria-labelledby="cv-links">
+      <h2 class="cv-label" id="cv-links">/06 Recruiting profiles</h2>
+      <ul class="cv-links">
+        {% for link in recruiting.profiles %}{% if link.url %}
+        <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+      <p class="cv-docs">
+        <a href="/resume/">Recruiting r&eacute;sum&eacute; &rarr;</a>
+        <a href="/files/academic-resume.pdf">Academic r&eacute;sum&eacute; (PDF) &rarr;</a>
+      </p>
+    </section>
+  </div>
+  <p class="cv-stamp">Updated {{ updated | isoDate }} &middot; {{ recruiting.siteUrl | replace("https://", "") }}</p>
+</main>

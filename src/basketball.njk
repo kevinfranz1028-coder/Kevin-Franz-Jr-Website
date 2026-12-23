@@ -127,25 +127,14 @@ active: basketball
     </div>
   </div>
   <div class="bb-recruit-links">
-    {# Entries with an empty URL are TODO slots: skipped when rendering, so
-       nothing broken shows. Paste the public URL in to publish the card. #}
-    {% for link in [
-      ['PREPHOOPS', 'Player profile and rankings', 'https://prephoops.com/player/kevin-franz/'],
-      ['PREP HOOPS RANKINGS', 'Featured in the updated 2028 Kansas rankings, Oct 9 2026', 'https://prephoops.com/2026/10/updated-2028-kansas-rankings/'],
-      ['NCSA SPORTS', 'Complete recruiting profile', 'https://www.ncsasports.org/mens-basketball-recruiting/kansas/overland-park/blue-valley-southwest-high-school/kevin-franz3'],
-      ['INSTAGRAM', '@kfranzjr2028', 'https://instagram.com/kfranzjr2028'],
-      ['X', '@kfranzjr2028', 'https://x.com/kfranzjr2028'],
-      ['HUDL', 'Athlete profile', player.hudlUrl],
-      ['FIELDLEVEL', 'Coach-to-coach recruiting network', 'https://www.fieldlevel.com/app/profile/kevin.franzjr/basketballmen?m=3'],
-      ['RECRUITLOOK', 'Verified athlete profile', 'https://recruitlook.com/profile/20035511-74e5-481c-b21a-0e259f3a772e'],
-      ['SCORABILITY', 'Recruiting profile', ''],
-      ['SPORTS PASSPORTS', 'Tournament history and stats', '']
-    ] %}
-      {% if link[2] %}
-      <a class="bb-recruit-link" href="{{ link[2] }}" target="_blank" rel="noopener noreferrer">
+    {# The list lives in src/_data/recruiting.js, shared with /coach/ and
+       /resume/. Entries with an empty url are TODO slots and are skipped. #}
+    {% for link in recruiting.profiles %}
+      {% if link.url %}
+      <a class="bb-recruit-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
         <span>
-          <strong>{{ link[0] }}</strong>
-          <em>{{ link[1] }}</em>
+          <strong>{{ link.name }}</strong>
+          <em>{{ link.dek }}</em>
         </span>
         <span class="bb-recruit-view">View &rarr;</span>
       </a>

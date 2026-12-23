@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("path");
-const { seasonFixtures, headlineStats, seasonYears, seasonSnapshot } = require("../lib/seasonFixtures");
+const { seasonFixtures, headlineStats, seasonYears, seasonSnapshot, seasonMain, upcomingFixtures } = require("../lib/seasonFixtures");
 
 const root = path.join(__dirname, "..");
 const schedule = require(path.join(root, "src/_data/smWestVarsitySchedule.json"));
@@ -174,4 +174,49 @@ test("seasonSnapshot keeps recorded season stats and drops dash placeholders", f
     ticker: "",
     sentence: ""
   });
+});
+
+test("seasonMain reads the coach-facing numbers straight from the season file", function() {
+  const season = seasonMain(log);
+  assert.equal(season.heading, "SM West Varsity 2026-27");
+  assert.deepEqual(season.main.map(function(s) { return s.label; }), ["PPG", "RPG", "APG", "FG%"]);
+  season.main.forEach(function(stat) {
+    const source = log.stats.find(function(s) { return s.label === stat.label; });
+    assert.equal(stat.value, String(source.value));
+  });
+  assert.equal(season.all.length, log.stats.length);
+  assert.match(season.throughIso, /^20(26|27)-\d{2}-\d{2}$/);
+});
+
+test("seasonMain shows a dash, never a zero, for a stat that is not reported", function() {
+  const season = seasonMain({
+    team: "SM West Varsity",
+    season: "2026-27",
+    stats: [{ label: "PPG", value: "9.8" }, { label: "RPG", value: "" }, { label: "STL", value: "-" }],
+    games: [{ date: "Jan 5" }, { date: "Dec 11" }]
+  });
+  assert.deepEqual(season.main.map(function(s) { return s.value; }), ["9.8", "—", "—", "—"]);
+  assert.equal(season.gp, "—");
+  assert.equal(season.record, "—");
+  assert.deepEqual(season.all.map(function(s) { return s.value; }), ["9.8", "—", "—"]);
+  assert.equal(season.throughIso, "2027-01-05");
+  assert.equal(seasonMain(null).throughIso, "");
+});
+
+test("upcomingFixtures goes by date, so a past game with no result is not upcoming", function() {
+  const sched = { season: "2026-27", games: [
+    { date: "2026-12-11", opponent: "Topeka West" },
+    { date: "2026-12-15", opponent: "Olathe South" },
+    { date: "2027-01-05", opponent: "Park Hill South" },
+    { date: "2027-01-08", opponent: "Shawnee Mission South" }
+  ] };
+  const played = { season: "2026-27", games: [{ date: "Dec 11", opp: "Topeka West", result: "L 35-69" }] };
+  function names(today) {
+    return upcomingFixtures(sched, played, today).map(function(g) { return g.opponent; });
+  }
+  assert.deepEqual(names("2026-12-23"), ["Park Hill South", "Shawnee Mission South"]);
+  assert.deepEqual(names("2027-01-05"), ["Park Hill South", "Shawnee Mission South"]);
+  assert.deepEqual(names("2027-01-06"), ["Shawnee Mission South"]);
+  assert.deepEqual(names("2027-03-01"), []);
+  assert.deepEqual(names("2026-12-11"), ["Olathe South", "Park Hill South", "Shawnee Mission South"]);
 });

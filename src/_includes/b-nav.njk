@@ -3,6 +3,7 @@
     <span class="b-nav-mark">{{ player.jersey or "28" }}</span>
     <span>FRANZ JR</span>
   </a>
+  <a class="b-nav-coach" href="/coach/"{% if page.url == "/coach/" %} aria-current="page"{% endif %}>Coach View</a>
   <button class="b-nav-toggle" type="button" aria-expanded="false" aria-controls="b-nav-links" aria-label="Open menu">
     <span class="b-nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
     <span>Menu</span>

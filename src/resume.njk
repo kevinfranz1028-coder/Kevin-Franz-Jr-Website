@@ -1,0 +1,104 @@
+---
+layout: broadcast.njk
+title: Recruiting Résumé
+description: "One-page basketball recruiting résumé for Kevin Franz Jr., Class of 2028. Print it or save it as a PDF."
+permalink: /resume/
+active: resume
+pageCss: /css/coach.css
+pageJs: /js/coach-view.js
+---
+{% set season = smWestVarsity202627 | seasonMain %}
+{% set updated = recruiting.updated if recruiting.updated > season.throughIso else season.throughIso %}
+
+<main class="rs">
+  <div class="rs-bar">
+    <a class="rs-back" href="/coach/">&larr; Coach View</a>
+    <div class="rs-bar-actions">
+      <button class="cg-btn" type="button" data-print>Print or save as PDF</button>
+      <a class="cg-btn cg-btn-ghost" href="/files/academic-resume.pdf">Academic r&eacute;sum&eacute; (PDF)</a>
+    </div>
+  </div>
+
+  <article class="rs-sheet">
+    <header class="rs-head">
+      <div>
+        <p class="rs-kicker">Basketball recruiting r&eacute;sum&eacute;</p>
+        <h1>{{ player.name }}</h1>
+        <p class="rs-line">{{ player.position }} &middot; {{ player.highSchool }} &middot; Class of {{ player.class }}</p>
+        <p class="rs-reach">{{ player.location }} &middot; <a href="mailto:{{ player.parentEmail }}">{{ player.parentEmail }}</a> &middot; <a href="tel:{{ player.parentPhone }}">{{ player.parentPhone }}</a></p>
+      </div>
+      <figure class="rs-qr">
+        <a href="{{ recruiting.siteUrl }}"><img src="/images/recruiting/qr-kevinfranzjr-com.svg" width="132" height="132" alt="QR code that opens {{ recruiting.siteUrl | replace('https://', '') }}"></a>
+        <figcaption>Scan for stats, film<br>and full profile</figcaption>
+      </figure>
+    </header>
+
+    <section aria-labelledby="rs-profile">
+      <h2 id="rs-profile">Profile</h2>
+      <dl class="rs-tiles">
+        <div><dt>Height</dt><dd>{{ player.height }}</dd></div>
+        <div><dt>Weight</dt><dd>{{ player.weight }} lb</dd></div>
+        <div><dt>Position</dt><dd>{{ player.position }}</dd></div>
+        <div><dt>Class</dt><dd>{{ player.class }}</dd></div>
+        <div><dt>GPA</dt><dd>{{ player.gpa }}</dd></div>
+        <div><dt>Weighted</dt><dd>{{ player.gpaWeighted }}</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="rs-season">
+      <h2 id="rs-season">{{ season.heading }}</h2>
+      <dl class="rs-tiles rs-stats">
+        {% for stat in season.main %}
+        <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+        {% endfor %}
+        <div><dt>GP</dt><dd>{{ season.gp }}</dd></div>
+        <div><dt>Team record</dt><dd>{{ season.record }}</dd></div>
+      </dl>
+      {% if season.throughIso %}<p class="rs-note">Through {{ season.throughIso | isoDate }}.</p>{% endif %}
+    </section>
+
+    {% for entry in collections.timeline %}{% for team in entry.data.teams %}{% if team.id == "jc-hoops-16u" %}
+    <section aria-labelledby="rs-club">
+      <h2 id="rs-club">Club</h2>
+      <p><strong>{{ team.name }}</strong>, {{ team.when }}: {{ team | teamLine }}</p>
+    </section>
+    {% endif %}{% endfor %}{% endfor %}
+
+    <div class="rs-cols">
+      <section aria-labelledby="rs-academics">
+        <h2 id="rs-academics">Academics</h2>
+        <ul>
+          <li>{{ player.gpa }} GPA ({{ player.gpaWeighted }} weighted), through 10th grade</li>
+          {% for item in recruiting.academics %}<li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <div>
+        <section aria-labelledby="rs-honors">
+          <h2 id="rs-honors">Honors</h2>
+          {% for honor in recruiting.honors %}<p>{{ honor }}</p>
+          {% endfor %}
+        </section>
+        <section aria-labelledby="rs-film">
+          <h2 id="rs-film">Film</h2>
+          <p><a href="{{ recruiting.film.url }}">{{ recruiting.film.url | replace("https://", "") }}</a><br>{{ recruiting.film.title }}</p>
+        </section>
+      </div>
+    </div>
+
+    <section aria-labelledby="rs-links">
+      <h2 id="rs-links">Recruiting profiles</h2>
+      <ul class="rs-links">
+        {% for link in recruiting.profiles %}{% if link.url %}
+        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </section>
+
+    <footer class="rs-foot">
+      <span>Updated {{ updated | isoDate }}</span>
+      <span>&mdash; means not reported</span>
+      <span>{{ recruiting.siteUrl | replace("https://", "") }}</span>
+    </footer>
+  </article>
+</main>
