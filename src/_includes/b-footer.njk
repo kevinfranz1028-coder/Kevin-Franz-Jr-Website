@@ -25,6 +25,9 @@
     <div>
       <h4>Recruiting</h4>
       <ul>
+        {% if player.youtubeUrl %}
+        <li><a href="{{ player.youtubeUrl }}" target="_blank" rel="noopener noreferrer">YouTube @kfranzjr2028</a></li>
+        {% endif %}
         <li><a href="https://prephoops.com/player/kevin-franz/" target="_blank" rel="noopener noreferrer">Prephoops</a></li>
         <li><a href="https://prephoops.com/2026/10/updated-2028-kansas-rankings/" target="_blank" rel="noopener noreferrer">Prep Hoops Rankings</a></li>
         <li><a href="https://www.ncsasports.org/mens-basketball-recruiting/kansas/overland-park/blue-valley-southwest-high-school/kevin-franz3" target="_blank" rel="noopener noreferrer">NCSA Sports</a></li>
@@ -56,7 +59,7 @@
     {% if active in ["basketball", "coach", "resume"] %}
     <span>SM WEST &middot; CLASS OF {{ player.class or "2028" }}</span>
     {% else %}
-    <span>SM WEST &middot; #{{ player.jersey or "28" }} &middot; {{ player.position or "SG/SF" }} &middot; CLASS OF {{ player.class or "2028" }}</span>
+    <span>SM WEST &middot; #{{ player.jersey or "15" }} &middot; {{ player.position or "SG/SF" }} &middot; CLASS OF {{ player.class or "2028" }}</span>
     {% endif %}
   </div>
 </footer>

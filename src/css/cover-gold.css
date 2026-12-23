@@ -818,6 +818,7 @@ a:focus-visible, button:focus-visible {
 }
 .cg-coaches .cg-kicker { color: var(--black); }
 .cg-coaches p { margin: 14px 0 0; max-width: 36rem; font-size: 17px; }
+.cg-coaches p a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .cg-coach-links { display: grid; gap: 10px; align-content: end; }
 .cg-coach-links a {
   display: flex;
@@ -1251,6 +1252,9 @@ a:focus-visible, button:focus-visible {
   text-transform: uppercase;
 }
 .bb-soon p { margin: 12px 0 0; max-width: 36rem; }
+.bb-watch { padding: 32px 48px 36px; background: #fff; border-bottom: 1px solid #000; }
+.bb-watch p { margin: 0; max-width: 38rem; }
+.bb-watch .cg-cta-row { margin: 18px 0 0; }
 .bb-schedule { background: var(--paper); border-bottom: 1px solid #000; }
 .bb-row {
   display: grid;
@@ -1630,7 +1634,7 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 800px) {
   .bb-hero, .bb-hero-grid { min-height: 0; }
   .bb-hero-grid, .bb-contact { grid-template-columns: 1fr; padding: 28px 16px; gap: 20px; }
-  .bb-soon, .bb-source { padding-left: 16px; padding-right: 16px; }
+  .bb-soon, .bb-watch, .bb-source { padding-left: 16px; padding-right: 16px; }
   .bb-row {
     grid-template-columns: 1fr 1fr;
     gap: 4px 12px;

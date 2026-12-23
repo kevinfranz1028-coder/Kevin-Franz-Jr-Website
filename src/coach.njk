@@ -4,7 +4,7 @@ title: Coach View
 description: "Kevin Franz Jr. for college coaches: varsity stats, film, academics and upcoming games on one page."
 permalink: /coach/
 active: coach
-pageCss: /css/coach.css
+pageCss: /css/coach.css?v=20261223c
 pageJs: /js/coach-view.js
 ---
 {% set season = smWestVarsity202627 | seasonMain %}
@@ -37,9 +37,9 @@ pageJs: /js/coach-view.js
         <div><dt>Height</dt><dd>{{ player.height }}</dd></div>
         <div><dt>Weight</dt><dd>{{ player.weight }} lb</dd></div>
         <div><dt>Position</dt><dd>{{ player.position }}</dd></div>
+        <div><dt>Jersey</dt><dd>#{{ player.jersey }} SM West &middot; #{{ player.aauJersey }} {{ player.aauTeam }}</dd></div>
         <div><dt>Class</dt><dd>{{ player.class }}</dd></div>
         <div><dt>School</dt><dd>{{ player.highSchool }}</dd></div>
-        <div><dt>Club</dt><dd>{{ player.aauTeam }}</dd></div>
         <div><dt>Home</dt><dd>{{ player.location }}</dd></div>
       </dl>
     </section>
@@ -77,7 +77,11 @@ pageJs: /js/coach-view.js
       </div>
       <p class="cv-note cv-credit">
         <span>{{ film.title }}</span>
-        <a href="{{ film.url }}" target="_blank" rel="noopener noreferrer"><span class="cv-screen">YouTube &rarr;</span><span class="cv-paper">{{ film.url | replace("https://", "") }}</span></a>
+        <a href="{{ film.url }}" target="_blank" rel="noopener noreferrer"><span class="cv-screen">Watch &rarr;</span><span class="cv-paper">{{ film.url | replace("https://", "") }}</span></a>
+      </p>
+      <p class="cv-note cv-credit">
+        <span>All game highlights</span>
+        <a href="{{ player.youtubeUrl }}" target="_blank" rel="noopener noreferrer"><span class="cv-screen">YouTube channel &rarr;</span><span class="cv-paper">{{ player.youtubeUrl | replace("https://www.", "") }}</span></a>
       </p>
     </section>
 
@@ -112,7 +116,7 @@ pageJs: /js/coach-view.js
     <section class="cv-card" aria-labelledby="cv-links">
       <h2 class="cv-label" id="cv-links">/06 Recruiting profiles</h2>
       <ul class="cv-links">
-        {% for link in recruiting.profiles %}{% if link.url %}
+        {% for link in recruiting.profiles %}{% if link.url and link.url != player.youtubeUrl %}
         <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
         {% endif %}{% endfor %}
       </ul>

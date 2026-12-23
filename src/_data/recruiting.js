@@ -33,6 +33,7 @@ module.exports = {
   // it is skipped when rendering, so nothing broken shows. Paste the public
   // URL in to publish it.
   profiles: [
+    { name: "YOUTUBE", label: "YouTube", dek: "Game highlights, @kfranzjr2028", url: player.youtubeUrl },
     { name: "PREPHOOPS", label: "Prep Hoops", dek: "Player profile and rankings", url: "https://prephoops.com/player/kevin-franz/" },
     { name: "PREP HOOPS RANKINGS", label: "Prep Hoops rankings", dek: "Featured in the updated 2028 Kansas rankings, Oct 9 2026", url: "https://prephoops.com/2026/10/updated-2028-kansas-rankings/" },
     { name: "NCSA SPORTS", label: "NCSA Sports", dek: "Complete recruiting profile", url: "https://www.ncsasports.org/mens-basketball-recruiting/kansas/overland-park/blue-valley-southwest-high-school/kevin-franz3" },
