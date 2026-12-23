@@ -25,14 +25,14 @@ active: home
     <span class="cg-cine-last">Franz Jr.</span>
   </h1>
 
-  <p class="cg-cine-num" aria-hidden="true">15</p>
+  <p class="cg-cine-num" aria-hidden="true">{{ player.jersey }}</p>
 
   <figure class="cg-cine-photo">
     <img src="/images/varsity/home-hero-smw-15.jpg" width="1200" height="1800" alt="{{ player.name }} in his Shawnee Mission West Vikings uniform, holding a basketball">
   </figure>
 
   <div class="cg-cine-foot">
-    <p class="cg-cine-meta">#15 / SG / SF / Shawnee Mission West / Class of {{ player.class or "2028" }}</p>
+    <p class="cg-cine-meta">#{{ player.jersey }} / SG / SF / Shawnee Mission West / Class of {{ player.class or "2028" }}</p>
     <div class="cg-cta-row">
       <a href="{{ recruiting.film.url }}" class="cg-btn" target="_blank" rel="noopener noreferrer">Watch Highlights</a>
       <a href="/coach/" class="cg-btn cg-btn-ghost">Coach View</a>
@@ -114,6 +114,7 @@ active: home
   <div class="cg-oneview-cta">
     <a href="/coach/" class="cg-btn">Open Coach View &rarr;</a>
     <a href="/resume/" class="cg-btn cg-btn-line">Recruiting r&eacute;sum&eacute;</a>
+    <a href="{{ player.youtubeUrl }}" class="cg-btn cg-btn-line" target="_blank" rel="noopener noreferrer">YouTube channel</a>
   </div>
 </section>
 
@@ -180,7 +181,7 @@ active: home
   <div>
     <p class="cg-kicker">/ Contact</p>
     <h2>For<br>coaches.</h2>
-    <p>Highlights, stats, and full recruiting profiles live on the Basketball page. For direct inquiries, reach the family below.</p>
+    <p>Stats, film, academics and recruiting profiles are all in <a href="/coach/">Coach View</a>. For direct inquiries, reach the family below.</p>
   </div>
   <div class="cg-coach-links">
     <a href="mailto:{{ player.parentEmail }}">

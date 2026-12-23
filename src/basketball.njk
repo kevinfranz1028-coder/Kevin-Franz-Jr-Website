@@ -113,8 +113,12 @@ pageJs: /js/game-highlights.js
     <h2 class="b-section-title">Highlights.</h2>
   </div>
 </div>
-<section class="bb-soon" aria-label="Highlights coming soon">
-  <strong>Coming soon.</strong>
+<section class="bb-watch" aria-label="Highlights">
+  <p>SM West varsity game highlights and the HSAA Showcase are on the YouTube channel. Game clips are also in the season log above.</p>
+  <div class="cg-cta-row">
+    <a class="cg-btn" href="{{ player.youtubeUrl }}" target="_blank" rel="noopener noreferrer">YouTube channel &rarr;</a>
+    {% if player.hudlUrl %}<a class="cg-btn cg-btn-line" href="{{ player.hudlUrl }}" target="_blank" rel="noopener noreferrer">Hudl profile &rarr;</a>{% endif %}
+  </div>
 </section>
 
 <section class="bb-contact">

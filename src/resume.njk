@@ -4,7 +4,7 @@ title: Recruiting Résumé
 description: "One-page basketball recruiting résumé for Kevin Franz Jr., Class of 2028. Print it or save it as a PDF."
 permalink: /resume/
 active: resume
-pageCss: /css/coach.css
+pageCss: /css/coach.css?v=20261223c
 pageJs: /js/coach-view.js
 ---
 {% set season = smWestVarsity202627 | seasonMain %}
@@ -24,7 +24,7 @@ pageJs: /js/coach-view.js
       <div>
         <p class="rs-kicker">Basketball recruiting r&eacute;sum&eacute;</p>
         <h1>{{ player.name }}</h1>
-        <p class="rs-line">{{ player.position }} &middot; {{ player.highSchool }} &middot; Class of {{ player.class }}</p>
+        <p class="rs-line">#{{ player.jersey }} &middot; {{ player.position }} &middot; {{ player.highSchool }} &middot; Class of {{ player.class }}</p>
         <p class="rs-reach">{{ player.location }} &middot; <a href="mailto:{{ player.parentEmail }}">{{ player.parentEmail }}</a> &middot; <a href="tel:{{ player.parentPhone }}">{{ player.parentPhone }}</a></p>
       </div>
       <figure class="rs-qr">
@@ -60,7 +60,7 @@ pageJs: /js/coach-view.js
     {% for entry in collections.timeline %}{% for team in entry.data.teams %}{% if team.id == "jc-hoops-16u" %}
     <section aria-labelledby="rs-club">
       <h2 id="rs-club">Club</h2>
-      <p><strong>{{ team.name }}</strong>, {{ team.when }}: {{ team | teamLine }}</p>
+      <p><strong>{{ team.name }}</strong> (#{{ player.aauJersey }}), {{ team.when }}: {{ team | teamLine }}</p>
     </section>
     {% endif %}{% endfor %}{% endfor %}
 
@@ -82,6 +82,7 @@ pageJs: /js/coach-view.js
         <section aria-labelledby="rs-film">
           <h2 id="rs-film">Film</h2>
           <p><a href="{{ recruiting.film.url }}">{{ recruiting.film.url | replace("https://", "") }}</a><br>{{ recruiting.film.title }}</p>
+          <p class="rs-more-film"><a href="{{ player.youtubeUrl }}">{{ player.youtubeUrl | replace("https://www.", "") }}</a><br>All game highlights</p>
         </section>
       </div>
     </div>
@@ -89,7 +90,7 @@ pageJs: /js/coach-view.js
     <section aria-labelledby="rs-links">
       <h2 id="rs-links">Recruiting profiles</h2>
       <ul class="rs-links">
-        {% for link in recruiting.profiles %}{% if link.url %}
+        {% for link in recruiting.profiles %}{% if link.url and link.url != player.youtubeUrl %}
         <li><a href="{{ link.url }}">{{ link.label }}</a></li>
         {% endif %}{% endfor %}
       </ul>

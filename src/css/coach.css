@@ -112,6 +112,7 @@
 .cv-full dd { font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: 24px; line-height: 1; }
 .cv-full .cv-note { padding: 0 12px 10px; margin: 0; }
 .cv-note { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--gray); }
+.cv-credit + .cv-credit { margin-top: 4px; }
 .cv-credit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; }
 .cv-credit a, .cv-more, .cv-docs a { color: var(--black); font-weight: 700; text-underline-offset: 3px; }
 
@@ -174,6 +175,7 @@
   line-height: 1.2;
   text-decoration: none;
 }
+@media (pointer: fine) { .cv-links a { min-height: 33px; } }
 .cv-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cv-docs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; font-size: 15px; }
 .cv-docs a { display: inline-flex; align-items: center; min-height: 32px; }
@@ -239,6 +241,7 @@
   line-height: 1 !important;
 }
 .rs-sheet p { margin: 0; }
+.rs-sheet .rs-more-film { margin-top: 6px; }
 .rs-sheet .rs-kicker { margin-bottom: 10px; }
 .rs-sheet .rs-line { margin-top: 10px; }
 .rs-sheet .rs-reach { margin-top: 4px; }
@@ -299,10 +302,12 @@
   .cv-full .cv-note { padding: 0 8px 5px; font-size: 11px; }
   .b-root .cv-label { margin-bottom: 7px; padding-bottom: 5px; font-size: 11px !important; }
   .cv-stamp { padding: 8px 0 0; }
+  .cv-card .cv-credit { display: block; margin: 5px 0 0; }
+  .cv-credit a { display: inline; min-height: 0; }
   .cv-video { height: 150px; aspect-ratio: auto; width: 267px; margin: 0 auto; }
   .cv-links a { min-height: 26px; font-size: 13px; }
   /* Printing with the full stat line open: a smaller still keeps it to one page. */
-  .cv-grid:has(.cv-full[open]) .cv-video { width: 178px; height: 100px; }
+  .cv-grid:has(.cv-full[open]) .cv-video { width: 142px; height: 80px; }
 
   .rs { padding: 0; }
   .rs-sheet { max-width: none; padding: 14px 0 0; border: 0; border-top: 8px solid var(--gold); font-size: 14px; }
