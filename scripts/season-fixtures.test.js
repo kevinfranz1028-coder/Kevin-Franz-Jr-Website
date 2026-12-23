@@ -52,7 +52,17 @@ test("every recorded result, stat line and graphic lands on its fixture", functi
     assert.equal(row.stats, game.stats);
     assert.equal(row.image, game.image || null);
   });
-  assert.equal(rows.filter(function(r) { return r.image; }).length, 3);
+  assert.equal(rows.filter(function(r) { return r.image; }).length, 6);
+  const videoIds = rows.filter(function(r) { return r.video && r.video.id; }).map(function(r) { return r.video.id; });
+  assert.deepEqual(videoIds, [
+    "7-JcHx13RJo",
+    "SWjR62e6DnQ",
+    "UIJsBzaYtBQ",
+    "xRVmI8xowrI",
+    "5Mf6FkxoAhU",
+    "ZT1jw_u_KBM"
+  ]);
+  assert.equal(videoIds.includes("yZ7ytWYEiOg"), false);
 });
 
 test("rows run oldest first and cross into the second calendar year", function() {

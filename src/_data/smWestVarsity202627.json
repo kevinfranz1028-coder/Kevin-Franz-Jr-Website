@@ -151,7 +151,22 @@
           "label": "+/-",
           "value": "—"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/varsity/gameday/2026-12-01-kc-east-720.jpg",
+        "full": "/images/varsity/gameday/2026-12-01-kc-east-1080.jpg",
+        "width": 720,
+        "height": 900,
+        "fullWidth": 1080,
+        "fullHeight": 1350,
+        "alt": "Kevin Franz Jr. game graphic: Dec 1 vs Kansas City East Christian, L 45-47. 5 PTS, 1 REB, 1 AST."
+      },
+      "video": {
+        "id": "7-JcHx13RJo",
+        "url": "https://www.youtube.com/watch?v=7-JcHx13RJo",
+        "title": "Kevin Franz Jr. (#15) vs KC East | 5 PTS, 1 REB, 1 AST, 1 DFL (12/1/26)",
+        "poster": "/images/varsity/highlights/2026-12-01-kc-east.jpg"
+      }
     },
     {
       "date": "Dec 4",
@@ -219,7 +234,13 @@
         "height": 900,
         "fullWidth": 1080,
         "fullHeight": 1350,
-        "alt": "Kevin Franz Jr. game graphic: Dec 4 at Wichita North, W 59-52. 8 PTS, 11 REB (7 offensive), 5 AST."
+        "alt": "Kevin Franz Jr. game graphic: Dec 4 at Wichita North, W 59-52. 8 PTS, 9 REB (5 offensive), 3 AST."
+      },
+      "video": {
+        "id": "SWjR62e6DnQ",
+        "url": "https://www.youtube.com/watch?v=SWjR62e6DnQ",
+        "title": "Kevin Franz Jr. (#15) @ Wichita North | 8 PTS, 9 REB, 3 AST, 1 DFL (12/4/26)",
+        "poster": "/images/varsity/highlights/2026-12-04-wichita-north.jpg"
       }
     },
     {
@@ -288,7 +309,13 @@
         "height": 900,
         "fullWidth": 1080,
         "fullHeight": 1350,
-        "alt": "Kevin Franz Jr. game graphic: Dec 10 at Maranatha Christian, W 74-46. 13 PTS, 6-9 FG, 5 REB, 2 AST, 1 STL."
+        "alt": "Kevin Franz Jr. game graphic: Dec 10 at Maranatha Christian, W 74-46. 13 PTS, 6-9 FG, 4 REB, 2 AST, 1 STL."
+      },
+      "video": {
+        "id": "UIJsBzaYtBQ",
+        "url": "https://www.youtube.com/watch?v=UIJsBzaYtBQ",
+        "title": "Kevin Franz Jr. (#15) @ Maranatha | 13 PTS, 4 REB, 2 AST, 1 STL, 2 DFL (12/10/26)",
+        "poster": "/images/varsity/highlights/2026-12-10-maranatha.jpg"
       }
     },
     {
@@ -357,7 +384,13 @@
         "height": 900,
         "fullWidth": 1080,
         "fullHeight": 1350,
-        "alt": "Kevin Franz Jr. game graphic: Dec 11 at Topeka West, L 35-69. 13 PTS, 4-5 FG, 5-6 FT, 2 REB, 1 STL."
+        "alt": "Kevin Franz Jr. game graphic: Dec 11 at Topeka West, L 36-72. 13 PTS, 4-5 FG, 5-6 FT, 3 REB, 0 STL."
+      },
+      "video": {
+        "id": "xRVmI8xowrI",
+        "url": "https://www.youtube.com/watch?v=xRVmI8xowrI",
+        "title": "Kevin Franz Jr. (#15) vs Topeka West | 13 PTS, 3 REB, 1 AST, 2 DFL (12/11/26)",
+        "poster": "/images/varsity/highlights/2026-12-11-topeka-west.jpg"
       }
     },
     {
@@ -418,7 +451,22 @@
           "label": "+/-",
           "value": "-15"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/varsity/gameday/2026-12-15-olathe-south-720.jpg",
+        "full": "/images/varsity/gameday/2026-12-15-olathe-south-1080.jpg",
+        "width": 720,
+        "height": 900,
+        "fullWidth": 1080,
+        "fullHeight": 1350,
+        "alt": "Kevin Franz Jr. game graphic: Dec 15 at Olathe South, L 48-66. 6 PTS, 0 REB, 3 AST, 1 STL."
+      },
+      "video": {
+        "id": "5Mf6FkxoAhU",
+        "url": "https://www.youtube.com/watch?v=5Mf6FkxoAhU",
+        "title": "Kevin Franz Jr. (#15) @ Olathe South | 6 PTS, 3 AST, 1 STL (12/15/26)",
+        "poster": "/images/varsity/highlights/2026-12-15-olathe-south.jpg"
+      }
     },
     {
       "date": "Dec 18",
@@ -478,7 +526,22 @@
           "label": "+/-",
           "value": "+11"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/varsity/gameday/2026-12-18-gardner-edgerton-720.jpg",
+        "full": "/images/varsity/gameday/2026-12-18-gardner-edgerton-1080.jpg",
+        "width": 720,
+        "height": 900,
+        "fullWidth": 1080,
+        "fullHeight": 1350,
+        "alt": "Kevin Franz Jr. game graphic: Dec 18 vs Gardner Edgerton, W 61-46. 6 PTS, 3-5 FG, 1 REB, 5 AST."
+      },
+      "video": {
+        "id": "ZT1jw_u_KBM",
+        "url": "https://www.youtube.com/watch?v=ZT1jw_u_KBM",
+        "title": "Kevin Franz Jr. (#15) vs Gardner-Edgerton | 6 PTS, 1 REB, 5 AST, 1 DFL (12/18/26)",
+        "poster": "/images/varsity/highlights/2026-12-18-gardner-edgerton.jpg"
+      }
     }
   ]
 }
