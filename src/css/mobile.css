@@ -50,6 +50,13 @@ img, video, iframe, svg, canvas { max-width: 100%; }
     line-height: 1.02 !important;
     letter-spacing: -0.02em !important;
   }
+  .b-root .cg-cine h1 {
+    font-size: inherit !important;
+    line-height: 0.82 !important;
+    letter-spacing: 0.02em !important;
+  }
+  .b-root .cg-cine .cg-cine-first { font-size: clamp(40px, 12vw, 62px) !important; }
+  .b-root .cg-cine .cg-cine-last { font-size: clamp(56px, 16vw, 90px) !important; }
   .b-root h2 {
     font-size: clamp(24px, 7.5vw, 40px) !important;
     line-height: 1.06 !important;
@@ -155,6 +162,12 @@ img, video, iframe, svg, canvas { max-width: 100%; }
   .b-hero-image { min-height: 200px !important; }
   .b-hero h1 { font-size: clamp(28px, 7vw, 44px) !important; }
   .b-root h1 { font-size: clamp(28px, 7vw, 44px) !important; }
+  .b-root .cg-cine h1 {
+    font-size: inherit !important;
+    line-height: 0.82 !important;
+  }
+  .b-root .cg-cine .cg-cine-first { font-size: clamp(32px, 6vw, 48px) !important; }
+  .b-root .cg-cine .cg-cine-last { font-size: clamp(48px, 10vw, 84px) !important; }
 
   /* Nothing fixed may cover the page on a short screen */
   .b-nav { position: static !important; }

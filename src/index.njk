@@ -5,26 +5,38 @@ description: Class of 2028 guard, Shawnee Mission West.
 active: home
 ---
 
-<section class="cg-cover">
-  <div class="cg-cover-grid">
-    <div>
-      <p class="cg-kicker">Cover story &middot; Class of {{ player.class or "2028" }} &middot; {{ player.position or "SG/SF" }} &middot; {{ player.location }}</p>
-      <h1>
-        <span>Kevin</span>
-        <span>Franz</span>
-        <span class="cg-stroke">Junior</span>
-      </h1>
-      <p class="cg-dek">
-        {{ player.height }} / {{ player.weight }} lb guard-forward at {{ player.highSchool }}.
-      </p>
-      <div class="cg-cta-row">
-        <a href="/basketball/" class="cg-btn">View Profile &rarr;</a>
-        <a href="/contact/" class="cg-btn cg-btn-ghost">Contact</a>
-      </div>
+<section class="cg-cine" aria-labelledby="home-hero-name">
+  <svg class="cg-cine-court" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="0" y1="0" x2="0" y2="820"></line>
+      <circle cx="0" cy="410" r="92"></circle>
+      <path d="M 70 820 A 560 560 0 0 1 70 0"></path>
+      <rect x="1048" y="268" width="392" height="284"></rect>
+      <circle cx="1048" cy="410" r="92"></circle>
+      <path d="M 1048 318 A 92 92 0 0 1 1048 502"></path>
+      <line x1="1396" y1="372" x2="1396" y2="448"></line>
+      <circle cx="1374" cy="410" r="16"></circle>
+      <path d="M 1396 292 A 118 118 0 0 0 1396 528"></path>
+    </g>
+  </svg>
+
+  <h1 id="home-hero-name" class="cg-cine-name">
+    <span class="cg-cine-first">Kevin</span>
+    <span class="cg-cine-last">Franz Jr.</span>
+  </h1>
+
+  <p class="cg-cine-num" aria-hidden="true">15</p>
+
+  <figure class="cg-cine-photo">
+    <img src="/images/varsity/home-hero-smw-15.jpg" width="1200" height="1800" alt="{{ player.name }} in his Shawnee Mission West Vikings uniform, holding a basketball">
+  </figure>
+
+  <div class="cg-cine-foot">
+    <p class="cg-cine-meta">#15 / SG / SF / Shawnee Mission West / Class of {{ player.class or "2028" }}</p>
+    <div class="cg-cta-row">
+      <a href="{{ recruiting.film.url }}" class="cg-btn" target="_blank" rel="noopener noreferrer">Watch Highlights</a>
+      <a href="/coach/" class="cg-btn cg-btn-ghost">Coach View</a>
     </div>
-    <figure class="cg-cover-photo">
-      <img src="/images/varsity/home-hero-smw-15.jpg" alt="{{ player.name }} in his Shawnee Mission West Vikings uniform, holding a basketball">
-    </figure>
   </div>
 </section>
 
