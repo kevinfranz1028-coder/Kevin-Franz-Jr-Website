@@ -1,31 +1,31 @@
 {
   "season": "2026-27",
   "team": "SM West Varsity",
-  "line": "SM West Varsity · 4 GP · team record 2–2 · 39 PTS · 9.8 PPG · 19 REB · 4.8 RPG · 8 AST · 2.0 APG",
+  "line": "SM West Varsity · 6 GP · team record 3–3 · 51 PTS · 8.5 PPG · 18 REB · 3.0 RPG · 15 AST · 2.5 APG",
   "stats": [
     {
       "label": "GP",
-      "value": "4"
+      "value": "6"
     },
     {
       "label": "RECORD",
-      "value": "2-2"
+      "value": "3-3"
     },
     {
       "label": "PTS",
-      "value": "39"
+      "value": "51"
     },
     {
       "label": "PPG",
-      "value": "9.8"
+      "value": "8.5"
     },
     {
       "label": "REB",
-      "value": "19"
+      "value": "18"
     },
     {
       "label": "OREB",
-      "value": "10"
+      "value": "9"
     },
     {
       "label": "DREB",
@@ -33,47 +33,47 @@
     },
     {
       "label": "RPG",
-      "value": "4.8"
+      "value": "3.0"
     },
     {
       "label": "AST",
-      "value": "8"
+      "value": "15"
     },
     {
       "label": "APG",
-      "value": "2.0"
+      "value": "2.5"
     },
     {
       "label": "TO",
-      "value": "—"
+      "value": "15"
     },
     {
       "label": "AST/TO",
-      "value": "—"
+      "value": "1.00"
     },
     {
       "label": "STL",
-      "value": "—"
+      "value": "2"
     },
     {
       "label": "BLK",
-      "value": "—"
+      "value": "0"
     },
     {
       "label": "FG",
-      "value": "14/27"
+      "value": "20/39"
     },
     {
       "label": "FG%",
-      "value": "51.9"
+      "value": "51.3"
     },
     {
       "label": "3PT",
-      "value": "1/4"
+      "value": "1/7"
     },
     {
       "label": "3PT%",
-      "value": "25.0"
+      "value": "14.3"
     },
     {
       "label": "FT",
@@ -85,11 +85,11 @@
     },
     {
       "label": "MIN",
-      "value": "—"
+      "value": "147"
     },
     {
       "label": "+/-",
-      "value": "—"
+      "value": "-2"
     }
   ],
   "games": [
@@ -165,11 +165,11 @@
         },
         {
           "label": "REB",
-          "value": "11"
+          "value": "9"
         },
         {
           "label": "OREB",
-          "value": "7"
+          "value": "5"
         },
         {
           "label": "DREB",
@@ -177,7 +177,7 @@
         },
         {
           "label": "AST",
-          "value": "5"
+          "value": "3"
         },
         {
           "label": "STL",
@@ -234,7 +234,7 @@
         },
         {
           "label": "REB",
-          "value": "5"
+          "value": "4"
         },
         {
           "label": "OREB",
@@ -242,7 +242,7 @@
         },
         {
           "label": "DREB",
-          "value": "4"
+          "value": "3"
         },
         {
           "label": "AST",
@@ -295,7 +295,7 @@
       "date": "Dec 11",
       "opp": "Topeka West",
       "loc": "Away",
-      "result": "L 35-69",
+      "result": "L 36-72",
       "stats": [
         {
           "label": "PTS",
@@ -303,11 +303,11 @@
         },
         {
           "label": "REB",
-          "value": "2"
+          "value": "3"
         },
         {
           "label": "OREB",
-          "value": "2"
+          "value": "3"
         },
         {
           "label": "DREB",
@@ -315,11 +315,11 @@
         },
         {
           "label": "AST",
-          "value": "0"
+          "value": "1"
         },
         {
           "label": "STL",
-          "value": "1"
+          "value": "0"
         },
         {
           "label": "BLK",
@@ -327,7 +327,7 @@
         },
         {
           "label": "TO",
-          "value": "3"
+          "value": "4"
         },
         {
           "label": "FG",
@@ -343,11 +343,11 @@
         },
         {
           "label": "MIN",
-          "value": "—"
+          "value": "24"
         },
         {
           "label": "+/-",
-          "value": "-29"
+          "value": "-32"
         }
       ],
       "image": {
@@ -359,6 +359,126 @@
         "fullHeight": 1350,
         "alt": "Kevin Franz Jr. game graphic: Dec 11 at Topeka West, L 35-69. 13 PTS, 4-5 FG, 5-6 FT, 2 REB, 1 STL."
       }
+    },
+    {
+      "date": "Dec 15",
+      "opp": "Olathe South",
+      "loc": "Away",
+      "result": "L 48-66",
+      "stats": [
+        {
+          "label": "PTS",
+          "value": "6"
+        },
+        {
+          "label": "REB",
+          "value": "0"
+        },
+        {
+          "label": "OREB",
+          "value": "0"
+        },
+        {
+          "label": "DREB",
+          "value": "0"
+        },
+        {
+          "label": "AST",
+          "value": "3"
+        },
+        {
+          "label": "STL",
+          "value": "1"
+        },
+        {
+          "label": "BLK",
+          "value": "0"
+        },
+        {
+          "label": "TO",
+          "value": "3"
+        },
+        {
+          "label": "FG",
+          "value": "3/7"
+        },
+        {
+          "label": "3PT",
+          "value": "0/3"
+        },
+        {
+          "label": "FT",
+          "value": "0/0"
+        },
+        {
+          "label": "MIN",
+          "value": "32"
+        },
+        {
+          "label": "+/-",
+          "value": "-15"
+        }
+      ]
+    },
+    {
+      "date": "Dec 18",
+      "opp": "Gardner Edgerton",
+      "loc": "Home",
+      "result": "W 61-46",
+      "stats": [
+        {
+          "label": "PTS",
+          "value": "6"
+        },
+        {
+          "label": "REB",
+          "value": "1"
+        },
+        {
+          "label": "OREB",
+          "value": "0"
+        },
+        {
+          "label": "DREB",
+          "value": "1"
+        },
+        {
+          "label": "AST",
+          "value": "5"
+        },
+        {
+          "label": "STL",
+          "value": "0"
+        },
+        {
+          "label": "BLK",
+          "value": "0"
+        },
+        {
+          "label": "TO",
+          "value": "3"
+        },
+        {
+          "label": "FG",
+          "value": "3/5"
+        },
+        {
+          "label": "3PT",
+          "value": "0/0"
+        },
+        {
+          "label": "FT",
+          "value": "0/0"
+        },
+        {
+          "label": "MIN",
+          "value": "25"
+        },
+        {
+          "label": "+/-",
+          "value": "+11"
+        }
+      ]
     }
   ]
 }
